@@ -50,9 +50,15 @@ Bootstrap a tracking plan from scratch in an empty or near-empty workspace: run 
 
 - Path: [`skills/data-designer-new-plan/`](skills/data-designer-new-plan/)
 
+### `tracking-plan-patterns`: Learn your plan's patterns and get a design skill of your own
+
+Read any tracking plan (Avo, Amplitude, Mixpanel, Segment Protocols, a spreadsheet, or the track calls in your code), find the rules it already follows with evidence for each, report where it breaks them, and write your team a data design skill that designs new tracking in those patterns. Works with or without Avo.
+
+- Path: [`skills/tracking-plan-patterns/`](skills/tracking-plan-patterns/)
+
 ## Use as a Claude Code plugin
 
-This repo is also a Claude Code plugin marketplace. Installing the `avo` plugin bundles both skills **and** registers the Avo MCP server (`https://mcp.avo.app/mcp`) in one step:
+This repo is also a Claude Code plugin marketplace. Installing the `avo` plugin bundles all three skills **and** registers the Avo MCP server (`https://mcp.avo.app/mcp`) in one step:
 
 ```bash
 claude plugin marketplace add avohq/avo-mcp
@@ -64,7 +70,7 @@ The plugin's layout:
 - `.claude-plugin/marketplace.json` — the marketplace manifest (lists the `avo` plugin)
 - `.claude-plugin/plugin.json` — the `avo` plugin manifest
 - `.mcp.json` — registers the Avo MCP server
-- `skills/` — the two skills, auto-discovered when the plugin is installed
+- `skills/` — the three skills, auto-discovered when the plugin is installed
 
 ## Install skills only (no plugin)
 
@@ -73,6 +79,7 @@ To use the skills without the plugin / MCP registration, copy a skill directory 
 ```bash
 cp -R skills/data-designer ~/.claude/skills/data-designer
 cp -R skills/data-designer-new-plan ~/.claude/skills/data-designer-new-plan
+cp -R skills/tracking-plan-patterns ~/.claude/skills/tracking-plan-patterns
 ```
 
 ## Writing model
@@ -87,6 +94,6 @@ This repo is the source of truth for these skills. Avo's internal tooling syncs 
 
 ## License
 
-The contents of this repository — the `data-designer` and `data-designer-new-plan` Agent Skills and the plugin manifest and configuration — are released under the [MIT License](./LICENSE).
+The contents of this repository — the `data-designer`, `data-designer-new-plan` and `tracking-plan-patterns` Agent Skills and the plugin manifest and configuration — are released under the [MIT License](./LICENSE).
 
 This covers **only the files in this repository**. It grants no rights to the Avo MCP server (`https://mcp.avo.app/mcp`), the Avo web application, Avo SDKs, or any other Avo software or service — these are separate works, governed by Avo's [Terms of Service](https://www.avo.app/l/terms) and your agreement with Avo.

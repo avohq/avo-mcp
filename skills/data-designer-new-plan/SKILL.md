@@ -194,7 +194,7 @@ A naming convention may also include a set of allowed words. For example: "alway
 
 **Use a start-milestone-complete pattern for any funnel.** This is the single highest-leverage choice in a tracking plan, because it makes drop-off visible without extra work. The seed taxonomy uses this pattern for Signup, Purchase, Subscription Upgrade, Subscription Downgrade, and Onboarding. Example: `Purchase Started`, `Purchase Step Completed`, `Purchase Completed`.
 
-**Track actions, not UI elements.** `Signup Completed` is the action. `Complete Signup Button Clicked` is the UI. Names tied to UI elements rot the moment the button copy or layout changes. If button context matters, capture it as a property on the action event (`Button Copy`, `Button Location`).
+**Track actions, not UI elements.** `Signup Completed` is the action. `Complete Signup Button Clicked` is the UI. Names tied to UI elements rot the moment the button copy or layout changes. If button context matters, capture it as a property on the action event (`Button Copy`, `Button Location`). For interaction events, where the values do name controls, see "Granularity: one value per control".
 
 **Push back when the user proposes an anti-pattern name.** Do not silently accept a name you would not propose yourself. When the user offers a vague or UI-coupled name like `Button Clicked`, `Event Happened`, `User Action`, or `Page Loaded`, say what is missing (which button, which action's outcome, on which surface) and propose a clearer alternative that follows the workspace's audit rules (retrieved via `get` with `type: "workspace_config"`). If the user insists, capture their reasoning in the event description so the choice survives the conversation.
 
@@ -205,6 +205,51 @@ A naming convention may also include a set of allowed words. For example: "alway
 **Track only what matters.** Pre-release purpose meetings should produce a small set of events tied to the metrics the team committed to. Resist the urge to instrument everything. More events means more cost, more privacy surface, and more noise.
 
 **Front-load events at the start and end of every important funnel.** The drop-off between the door and the conversion is where the insight lives. Always create both endpoints first, then fill in the milestones that matter.
+
+### Item lifecycle and verbs
+
+Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code; do not guess.
+
+| Question | Why it matters |
+|---|---|
+| Can it be created, changed, and taken away? | Each of these is a moment someone will ask about. A missing one is the most common gap. |
+| When it is taken away, does it go to an archive, can it be restored, or is it gone? | Decides the verb: `Archived` (it has an archive and can come back), `Deleted` (it is gone), `Removed` (taken off another item that still exists, like a property removed from an event). |
+| Does it live in one place, or can it be reused across items? | A reusable item has its own lifecycle; a part that lives in one place may be a configure action on its parent. |
+
+Then match the plan's own verbs: look at how comparable items are named (`X Created`, `X Updated`, `X Archived`, `X Deleted`) and use the same words with the same meaning. If the workspace naming rules (`workspace_config`) are missing a word the plan already uses, say so and let the user add it, rather than picking a less accurate word to pass the audit.
+
+**A part with its own lifecycle gets its own events.** When a part of an item can be created, changed and deleted on its own, and someone will ask how often that happens, give it its own `Created` / `Updated` / `Deleted` events (with an update action property), following the closest existing pattern in the plan. Folding it into the parent's configure event as one "Update X" action loses which part changed and where. This does not contradict "Build deep events": a field of one item (a profile's name or birth date) is still a configure action on that item; a part that has its own id, can exist many times on its parent, and is added and deleted on its own (a rule on a pipeline step, a node in a journey) is an item.
+
+### Pick the simplest shape
+
+When a new need comes up, try these in order and stop at the first that works:
+
+1. **A value** on a property the event already has. If the property applies to every case, give the cases where it does not apply an explicit value (`No tabs`, `None`) instead of leaving it out.
+2. **A variant** of the existing event, when a set of properties only makes sense in one case.
+3. **A property that is sometimes sent.** Avoid it: analysts cannot tell "not sent" from "forgot to send".
+4. **A new event**, only when none of the above carries the meaning.
+
+Also check whether an existing property already answers the question (a screen name, a location, a tab) before adding one.
+
+**Reuse interaction events across features.** If part of a new screen works like a screen that already has its own event (a setup screen with copy and download buttons, a search box, a share dialog), send that existing event with the new item as context. Do not copy its values onto the new screen's interaction event.
+
+**Track each piece of state in one place.** If the drawer-open event carries the tab, switching tabs sends that event again with the new tab; do not also add tab values to an interaction event.
+
+### Granularity: one value per control
+
+Event names describe the action, not the widget (see "Track actions, not UI elements"). The values inside an interaction or location property are different: they should tell apart every control the user sees as different.
+
+- **One value per distinct control.** If two different buttons or entry points send the same value, split it (`Open events picker` and `Open properties picker`, not `Open picker`; `Zoom In` and `Zoom Out`, not `Zoom`). Two ways to do the same thing (a Close link and the Esc key) can share a value.
+- **Keep "where" apart from "what".** What the user did goes in one property (an interaction type); where they started it goes in another (a location). Do not mix them in one list of values.
+- **Run a control list.** Before proposing, list every control and entry point on the screens in scope, from the designs, screenshots or code, with the event and value each one will send. Any value sent from two controls is either split or justified in its description. Any control with no event is either added or explicitly left out.
+
+### Keep the review out of the descriptions
+
+The lifecycle list, the control list and any notes about the code are working material for the review. They are not descriptions. Names and descriptions still follow "Write for the data consumer, not the implementation": no mention of the backend, the API, retries, timeouts, units the code uses, or which system sends the event (that belongs in the event's sources). Translate status words from the spec into what the user experienced; do not upper-case or title-case them.
+
+### Context describes the thing acted on
+
+Properties that say which item an event is about (an id, a name, a type) describe the thing the user acted on, not the screen or tab around it. If a user edits a card for one sub-item on a page about its parent, send the sub-item. Only actions on the whole page (a page-wide search or filter) send the page's item.
 
 ### Property design
 
@@ -287,6 +332,10 @@ Renaming a Boolean to a two-value enum does not escape the trap — an enum whos
 - No Booleans for state that might grow.
 - Belongs to a category that matches a funnel or product area.
 - Either at the start, the end, or a meaningful milestone of a funnel. Not both random and orphaned.
+- Every item the feature touches has its lifecycle listed (created, changed, archived or deleted, reused), and the verbs match the plan's.
+- No value is sent from two different controls, and "where" and "what" are separate properties.
+- Context properties describe the thing acted on, not the screen around it.
+- The simplest shape was used: a value (including an explicit "none") before a variant, a variant before a sometimes-sent property.
 
 ---
 
@@ -321,6 +370,14 @@ Agents try to call write tools on the `read` scope and get an auth error mid-con
 Agents put type-specific fields (`propertyType`, `properties`, `set`, …) directly on the item instead of inside `fields`, or use the old camelCase type names. Every item is `{op, type, id?, name?, tempId?, fields?}` with snake_case types; call `describe_tool` for the fields of a type and op.
 
 The first call to a write tool of a session opens a browser. On a headless or automated setup this fails; surface the error rather than retrying.
+
+Agents lump different controls into one value (`Open picker` for two pickers, one location for three entry points), so the data cannot tell them apart. Run the control list in the design review and split any value sent from two controls.
+
+Agents send the screen's item as the context of an event instead of the item the user acted on (the parent page instead of the sub-item card). Check each context property against the thing being clicked.
+
+Agents pick a lifecycle verb before checking what the product does (Removed vs Deleted vs Archived, or a Restore action for something that can never come back). Check the item's lifecycle in the product first.
+
+Agents miss parts of a feature that have their own lifecycle and fold them into the parent's configure event. List every item and its lifecycle before naming.
 
 ---
 
