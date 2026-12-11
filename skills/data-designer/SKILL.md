@@ -183,8 +183,8 @@ Steps:
    - "What problems is the team trying to solve with this product update?"
    - "What metrics are you hoping to move?"
    
-   Wait for the user's response before continuing. Good tracking design starts from the question the data needs to answer, so this is a hard gate, not optional.
-3. **Recon with both lenses.** Run a semantic `search` (by meaning, e.g. `query: "onboarding"`) **and** a structural filter `search` (by `categories` / `sources` / `properties`, no `query`) to see which events and properties already exist — the two lenses surface different items. `get` the promising hits. Reuse aggressively; never create a duplicate of an event or property that already exists. Recon is required even when the prompt is one line.
+   Good tracking design starts from the question the data needs to answer, so wait for the answer when the user is there to give it. When they aren't, or the spec answers it, state the purpose you are designing for and go on.
+3. **Recon with both lenses.** Run a semantic `search` (by meaning, e.g. `query: "onboarding"`) **and** a structural filter `search` (by `categories` / `sources` / `properties`, no `query`) to see which events and properties already exist — the two lenses surface different items. `get` the promising hits. Reuse what exists rather than creating a duplicate, because two items with one meaning split analysis. Run recon even when the prompt is one line.
 4. Read the workspace's tracking plan audit rules by calling `get` with `type: "workspace_config"` (which returns event naming, property naming, casing, and validation rules) to determine what naming convention to use for any new items you propose.
    
    When proposing new items, always look at what already exists in this workspace's tracking plan and match the patterns you find there. Specifically:
@@ -194,7 +194,18 @@ Steps:
    - **When multiple patterns exist.** Propose the most common one as the default and show the alternatives so the user can choose. Do not pick silently.
    
    Follow the rules in "Tracking design principles" below. See `examples/seed-taxonomy-reference.json` for naming, category, and funnel patterns to draw from when nothing comparable exists in the plan yet.
-5. Return: a plan of what to reuse and what to create, every new event in a category, and **at least one metric you propose** (e.g. a conversion or drop-off funnel metric) tied to the problem the user named — propose the metric, don't just ask which one matters. Anchor every event back to the question it answers. Ask the user one of three things:
+5. **Design review.** Before you show the proposal, run the two lists from "Tracking design principles" and show them with it:
+   - **Item lifecycle**: each item the feature touches, and whether it can be created, changed, archived or deleted, restored, or reused, checked in the product.
+   - **Control list**: every control and entry point on the screens in scope, with the event and value it will send. Split any value sent from two controls; add or explicitly leave out any control with no event.
+   Then check each event against "Pick the simplest shape" and "Context describes the thing acted on".
+   Last pass, one new event at a time (the same six steps a team skill made by tracking-plan-patterns uses; with both skills, run it once):
+   1. **Nearest existing event.** Write down the existing event closest to it: the same item, or the same kind of action on another item. Use its verb, shape and property pattern (ids, before and after, what-changed property), or give the reason in one line.
+   2. **Word check.** If the description says what one of the plan's action words means ("gone for good", "a flow began", "goes out to a person"), the name uses that word. A button label is not a reason for a new verb.
+   3. **Field, flow or item.** A field of an existing item is a new value on that item's update event. A flow is a start and finish pair. A new item gets its own lifecycle events. When two fit, copy the nearest existing event.
+   4. **Two rows, one event.** Control list rows that send the same event with the same values get a value that tells them apart, or a reason nobody needs to.
+   5. **Rules not followed.** Every plan or team rule the design does not follow is listed with its reason at the top of the open questions. The proposal shows the version that follows the rule and offers the other as an option.
+   6. **Item ids.** Every new event, and every reused event sent for a new moment, that is about a stored item sends that item's id, and its parent's id when the item lives inside another one. This includes events about time spent on an item (a session, a timer, a playback) and events where the item is only the context. If the nearest existing event leaves the id off, say so in one line instead of copying the gap.
+6. Return: a plan of what to reuse and what to create, every new event in a category, and **at least one metric you propose** (e.g. a conversion or drop-off funnel metric) tied to the problem the user named — propose the metric, don't just ask which one matters. Anchor every event back to the question it answers. Ask the user one of three things:
    - a) Do they have questions about decisions made?
    - b) Do they want to change something?
    - c) Should we proceed to create a branch?
@@ -282,8 +293,8 @@ Steps:
 3. If the user specified a source in their prompt: skip to step 5.
 4. If no source was specified: return the list of sources and ask which source(s) they want the diff for. Wait for the user to specify.
 5. `get` with `type: "branch"`, `branchId`, `include: ["code_snippets"]`, and `sourceId` for the requested source. One source at a time; this call is expensive.
-6. Agent implements the branch changes locally and commits them. **Do not push automatically.** Summarize what was committed (files touched, commit message) and ask the user to confirm before running `git push`. If the user prefers a patch-only path (no commit, no push), offer to leave the changes uncommitted in the working tree instead.
-7. On user confirmation: push to git. Peer review happens in the customer's git workflow.
+6. Agent implements the branch changes locally and commits them. Before calling it done, build a **test table** from the design's control list: one row per control or backend action, with the expected event and key property values. Test each row in the running app with the source's debugger (or the Avo Inspector stream), and check backend events in the server log. One user action should send exactly one event; record pass or fail per row and fix what fails. **Do not push automatically.** Summarize what was committed (files touched, commit message) and ask the user to confirm before running `git push`. If the user prefers a patch-only path (no commit, no push), offer to leave the changes uncommitted in the working tree instead.
+7. On user confirmation: push to git, with the test table in the pull request. Peer review happens in the customer's git workflow.
 8. Once the git branch is merged: ask the user if they want to merge the Avo branch (only when all branches are fully implemented), or ask whether to push the source changes into a different branch to merge. Provide the link to the diff view of the branch.
 9. The user clicks the link and merges from the Avo app.
 
@@ -343,7 +354,7 @@ Before the first `save_items` write of a type in a session, call `describe_tool(
 
 Use `tempId` to cross-reference newly-created items inside a single `save_items` batch. A new property gets `tempId: "prop_new_1"`; a new event references it in its `fields.properties` list as `"$tmp:prop_new_1"`. `tempId` only works within one batch (max 50 items); across batches, use the real id returned from the previous call.
 
-Batch aggressively. One `save_items` call with twenty items is preferred over twenty calls.
+Batch writes: one `save_items` call with twenty items rather than twenty calls.
 
 `op: update` on a property modifies it everywhere it is used, not just on one event. If the user means "change this on one event only", they likely want an event-scoped override, not a property edit. Confirm before running destructive-sounding changes.
 
@@ -381,9 +392,9 @@ A naming convention may also include a set of allowed words. For example: "alway
 
 ### Event design
 
-**Use a start-milestone-complete pattern for any funnel.** This is the single highest-leverage choice in a tracking plan, because it makes drop-off visible without extra work. The seed taxonomy uses this pattern for Signup, Purchase, Subscription Upgrade, Subscription Downgrade, and Onboarding. Example: `Purchase Started`, `Purchase Step Completed`, `Purchase Completed`.
+**Use a start-milestone-complete pattern for any funnel**, because it makes drop-off visible without extra work. The seed taxonomy uses this pattern for Signup, Purchase, Subscription Upgrade, Subscription Downgrade, and Onboarding. Example: `Purchase Started`, `Purchase Step Completed`, `Purchase Completed`.
 
-**Track actions, not UI elements.** `Signup Completed` is the action. `Complete Signup Button Clicked` is the UI. Names tied to UI elements rot the moment the button copy or layout changes. If button context matters, capture it as a property on the action event (`Button Copy`, `Button Location`).
+**Track actions, not UI elements.** `Signup Completed` is the action. `Complete Signup Button Clicked` is the UI. Names tied to UI elements rot the moment the button copy or layout changes. If button context matters, capture it as a property on the action event (`Button Copy`, `Button Location`). For interaction events, where the values do name controls, see "Granularity: one value per control".
 
 **Push back when the user proposes an anti-pattern name.** Do not silently accept a name you would not propose yourself. When the user offers a vague or UI-coupled name like `Button Clicked`, `Event Happened`, `User Action`, or `Page Loaded`, say what is missing (which button, which action's outcome, on which surface) and propose a clearer alternative that follows the workspace's audit rules (retrieved via `get` with `type: "workspace_config"`). If the user insists, capture their reasoning in the event description so the choice survives the conversation.
 
@@ -394,6 +405,63 @@ A naming convention may also include a set of allowed words. For example: "alway
 **Track only what matters.** Pre-release purpose meetings should produce a small set of events tied to the metrics the team committed to. Resist the urge to instrument everything. More events means more cost, more privacy surface, and more noise.
 
 **Front-load events at the start and end of every important funnel.** The drop-off between the door and the conversion is where the insight lives. Always create both endpoints first, then fill in the milestones that matter.
+
+### Item lifecycle and verbs
+
+Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code; do not guess.
+
+| Question | Why it matters |
+|---|---|
+| Can it be created, changed, and taken away? | Each of these is a moment someone will ask about. A missing one is the most common gap. |
+| When it is taken away, does it go to an archive, can it be restored, or is it gone? | Decides the verb: `Archived` (it has an archive and can come back), `Deleted` (it is gone), `Removed` (taken off another item that still exists, like a property removed from an event). |
+| Does it live in one place, or can it be reused across items? | A reusable item has its own lifecycle; a part that lives in one place may be a configure action on its parent. |
+
+Then match the plan's own verbs: look at how comparable items are named (`X Created`, `X Updated`, `X Archived`, `X Deleted`) and use the same words with the same meaning. If the workspace naming rules (`workspace_config`) are missing a word the plan already uses, say so and let the user add it, rather than picking a less accurate word to pass the audit.
+
+**A part with its own lifecycle gets its own events.** When a part of an item can be created, changed and deleted on its own, and someone will ask how often that happens, give it its own `Created` / `Updated` / `Deleted` events (with an update action property), following the closest existing pattern in the plan. Folding it into the parent's configure event as one "Update X" action loses which part changed and where. This does not contradict "Build deep events": a field of one item (a profile's name or birth date) is still a configure action on that item; a part that has its own id, can exist many times on its parent, and is added and deleted on its own (a rule on a pipeline step, a node in a journey) is an item.
+
+### Pick the simplest shape
+
+When a new need comes up, try these in order and stop at the first that works:
+
+1. **A value** on a property the event already has. If the property applies to every case, give the cases where it does not apply an explicit value (`No tabs`, `None`) instead of leaving it out.
+2. **A variant** of the existing event, when a set of properties only makes sense in one case.
+3. **A property that is sometimes sent.** Avoid it: analysts cannot tell "not sent" from "forgot to send".
+4. **A new event**, only when none of the above carries the meaning.
+
+Also check whether an existing property already answers the question (a screen name, a location, a tab) before adding one.
+
+**Reuse interaction events across features.** If part of a new screen works like a screen that already has its own event (a setup screen with copy and download buttons, a search box, a share dialog), send that existing event with the new item as context. Do not copy its values onto the new screen's interaction event.
+
+**Track each piece of state in one place.** If the drawer-open event carries the tab, switching tabs sends that event again with the new tab; do not also add tab values to an interaction event.
+
+### Granularity: one value per control
+
+Event names describe the action, not the widget (see "Track actions, not UI elements"). The values inside an interaction or location property are different: they should tell apart every control the user sees as different.
+
+- **One value per distinct control.** If two different buttons or entry points send the same value, split it (`Open events picker` and `Open properties picker`, not `Open picker`; `Zoom In` and `Zoom Out`, not `Zoom`). Two ways to do the same thing (a Close link and the Esc key) can share a value.
+- **Keep "where" apart from "what".** What the user did goes in one property (an interaction type); where they started it goes in another (a location). Do not mix them in one list of values.
+- **Run a control list.** Before proposing, list every control and entry point on the screens in scope, from the designs, screenshots or code, with the event and value each one will send. Any value sent from two controls is either split or justified in its description. Any control with no event is either added or explicitly left out.
+- **Check what reads it downstream.** For each reused event, new value and new event, look up the workspace's destinations, name mappings and gateway transformations (and any GTM, Segment or ad platform setup the user shares) that match it. List what must be added or changed by name, and what happens downstream if nothing changes. A change upstream (a new value, a property newly sent, a new source) can also change what an existing transformation, filter or function does with data that already flows: check each one that reads it. Platform names (GA4 `purchase`, Meta `Purchase`) keep the platform's spelling. Check every new property against the workspace's PII flags and each destination's allow list: personal data never reaches a destination that does not allow it.
+
+### Sources and gateways
+
+An event that is right in the plan can still be flagged once it ships if its sources don't match how its traffic arrives. Before a new event, or a new source on an event, is done:
+
+- **Copy the sources of the closest sibling event**, not just the source the code sends from. If siblings sit on extra sources (often legacy ones), add those too or ask why they are there.
+- **Follow each source to its destinations, then to the gateways that read them.** For each source the event is on, list its destinations. For each destination, find any gateway that reads its traffic (`get` with `type: "gateway"` and read its inputs and outputs, or ask which tool the gateway sits on, such as Segment). Confirm the gateway has an input for that source and that the event is routed to it from that source: the event's sources list shows "Segment (gateway ...)" next to the source. Then `search` with checkpoint kind `gatewayInput` to see what the plan expects at that input. If the source has no input on the gateway, say so in the design: add the input and route the source's events. Don't leave it for Inspector to report as "Event unexpected on source".
+- **Check the neighbours.** If no other event from that source goes through the gateway, the gap is the whole source, not just the new event, and the design says so.
+- **Say when a gateway can't tell two sources apart** (for example two web sources sharing one Segment source), and pick in the design: add the event to both sources, or fix the gateway input. Don't leave it for Inspector to find.
+- **Merge the Avo branch before or with the code.** Code that ships first is flagged "Property unexpected on event" until the plan is merged.
+- **Expect a short tail after a property becomes required.** Users on old builds send "Required property sometimes missing" for about a day. Treat it as a bug only if it keeps coming from the new version.
+
+### Keep the review out of the descriptions
+
+The lifecycle list, the control list and any notes about the code are working material for the review. They are not descriptions. Names and descriptions still follow "Write for the data consumer, not the implementation": no mention of the backend, the API, retries, timeouts, units the code uses, or which system sends the event (that belongs in the event's sources). Translate status words from the spec into what the user experienced; do not upper-case or title-case them.
+
+### Context describes the thing acted on
+
+Properties that say which item an event is about (an id, a name, a type) describe the thing the user acted on, not the screen or tab around it. If a user edits a card for one sub-item on a page about its parent, send the sub-item. Only actions on the whole page (a page-wide search or filter) send the page's item.
 
 ### Property design
 
@@ -418,16 +486,16 @@ A naming convention may also include a set of allowed words. For example: "alway
 
 ### Descriptions
 
-**Every event and property gets a description.** No exceptions in proposals.
+**Every event and property in a proposal gets a description.**
 
-**Describe when the event fires — in language anyone can understand.** A good event description explains exactly *when* the event is sent, in plain words a product manager, a developer, and a marketer would all understand. Saying when it fires is the whole point: it tells a developer precisely when to send the event (so platforms stay consistent) and tells an analyst what the data means.
+**Describe when the event is sent, in language anyone can understand.** A good event description explains exactly *when* the event is sent, in plain words a product manager, a developer, and a marketer would all understand. Saying when it is sent is the whole point: it tells a developer precisely when to send the event (so platforms stay consistent) and tells an analyst what the data means.
 
-The enemy is **implementation vocabulary, not the word "when".** Say when the event fires in terms of what the *user* did, not how the system produced it. Drop the engineering framing — requests, responses, status codes, debounce, retries, "the client receives a successful response" — that's the part an analyst can't read and the most common reason a branch bounces in review.
+The enemy is **implementation vocabulary, not the word "when".** Say when the event is sent in terms of what the *user* did, not how the system produced it. Drop the engineering framing — requests, responses, status codes, debounce, retries, "the client receives a successful response" — that's the part an analyst can't read and the most common reason a branch bounces in review.
 
 - ❌ `Purchase Completed` — "Event sent when the client receives a successful response after the user completes a purchase." (The "when" is right; "client receives a successful response" is jargon only an engineer reads.)
-- ✅ `Purchase Completed` — "Sent when a user successfully pays and their order is placed." (Says exactly when it fires — and a developer, analyst, and marketer all understand it.)
+- ✅ `Purchase Completed` — "Sent when a user successfully pays and their order is placed." (Says exactly when it is sent, and a developer, analyst, and marketer all understand it.)
 
-If two platforms could fire on subtly different moments, disambiguate in plain language ("…when the order is confirmed, not when Pay is tapped"), not by describing the network call.
+If two platforms could send it on subtly different moments, disambiguate in plain language ("…when the order is confirmed, not when Pay is tapped"), not by describing the network call.
 
 **Property descriptions clarify the value, not just the name.** "Which search result the user selected. 1 for the top search result, 2 for the one below, and so on."
 
@@ -437,7 +505,7 @@ If two platforms could fire on subtly different moments, disambiguate in plain l
 
 Names and descriptions are read by analysts, PMs, and other data consumers who don't know — and shouldn't need to know — how the feature is built. Name and describe every item in the product's user-facing vocabulary, never the implementation's.
 
-This is the single most common failure when an AI designs tracking from a spec or codebase: the jargon lives in the code, and the AI forwards it straight into names and descriptions. Watch for four kinds of leaked jargon:
+When designing from a spec or codebase, the jargon lives in the code and easily gets forwarded into names and descriptions. Watch for four kinds of leaked jargon:
 
 - **Algorithm / model names** — the ranking method, scoring formula, or library name.
 - **Internal field or column names** — a code identifier or DB column lifted straight into a property name.
@@ -467,7 +535,7 @@ Renaming a Boolean to a two-value enum does not escape the trap — an enum whos
 
 - Action-based name, not UI-based.
 - Matches the pattern of neighboring events in the same category. (Local first, abstract convention second.)
-- Has a description that says when the event fires in plain language — no engineering jargon — so a product manager, developer, and marketer all understand it.
+- Has a description that says when the event is sent in plain language — no engineering jargon — so a product manager, developer, and marketer all understand it.
 - Properties cover the question the data needs to answer.
 - Property names match neighboring properties on the same event and across the plan.
 - Property names are explicit, not ambiguous.
@@ -476,6 +544,10 @@ Renaming a Boolean to a two-value enum does not escape the trap — an enum whos
 - No Booleans for state that might grow.
 - Belongs to a category that matches a funnel or product area.
 - Either at the start, the end, or a meaningful milestone of a funnel. Not both random and orphaned.
+- Every item the feature touches has its lifecycle listed (created, changed, archived or deleted, reused), and the verbs match the plan's.
+- No value is sent from two different controls, and "where" and "what" are separate properties.
+- Context properties describe the thing acted on, not the screen around it.
+- The simplest shape was used: a value (including an explicit "none") before a variant, a variant before a sometimes-sent property.
 
 ---
 
@@ -497,27 +569,18 @@ Keep cross-MCP phrasing vendor-agnostic. Use "the connected data MCP" in user-fa
 
 ## Gotchas
 
-Agents skip `list_workspaces` on the first prompt and pass an invented id. Always run Flow 1 first.
-
 Agents over-request `code_snippets` when the user asked "what's on the branch." Prefer `implementation_guide` for review intent.
 
 Agents try to call write tools on the `read` scope and get an auth error mid-conversation. Warn the user about the scope escalation prompt before calling the first write tool, not after the error.
 
-Agents create duplicate events because they skipped the recon in Flow 7. Always `search` or `get` to check for existing items before proposing new ones.
-
-Agents skip the problems / metrics gate in Flow 7 because it feels like a delay. It is not a delay; it is the only way to design tracking that answers a real question. Treat it as required.
-
-Agents invent new naming patterns instead of matching what already exists in the workspace. Always look at neighboring events and properties first; fall back to the abstract convention only when nothing comparable exists.
-
 Agents propose vendor-specific commands in Flow 12 ("run this Amplitude query") instead of asking the user what data MCP they have. Ask first, then act.
-
-Agents name and describe events/properties after the implementation — algorithm/model names, internal field names, raw status enums, stats shorthand — instead of the data consumer's vocabulary. Translate every internal concept into product language and re-read each name/description as a stranger before saving (see "Write for the data consumer, not the implementation").
 
 `save_items` returns ids you need for future cross-batch references (created entries echo your `tempId` next to the real id). Capture them in conversation state.
 
 Agents put type-specific fields (`propertyType`, `properties`, `set`, …) directly on the item instead of inside `fields`, or use the old camelCase type names. Every item is `{op, type, id?, name?, tempId?, fields?}` with snake_case types; call `describe_tool` for the fields of a type and op.
 
 The first call to a write tool of a session opens a browser. On a headless or automated setup this fails; surface the error rather than retrying.
+
 
 ---
 
