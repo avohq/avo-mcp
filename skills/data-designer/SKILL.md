@@ -198,12 +198,13 @@ Steps:
    - **Item lifecycle**: each item the feature touches, and whether it can be created, changed, archived or deleted, restored, or reused, checked in the product.
    - **Control list**: every control and entry point on the screens in scope, with the event and value it will send. Split any value sent from two controls; add or explicitly leave out any control with no event.
    Then check each event against "Pick the simplest shape" and "Context describes the thing acted on".
-   Last pass, one new event at a time (the same five steps a team skill made by tracking-plan-patterns uses; with both skills, run it once):
+   Last pass, one new event at a time (the same six steps a team skill made by tracking-plan-patterns uses; with both skills, run it once):
    1. **Nearest existing event.** Write down the existing event closest to it: the same item, or the same kind of action on another item. Use its verb, shape and property pattern (ids, before and after, what-changed property), or give the reason in one line.
    2. **Word check.** If the description says what one of the plan's action words means ("gone for good", "a flow began", "goes out to a person"), the name uses that word. A button label is not a reason for a new verb.
    3. **Field, flow or item.** A field of an existing item is a new value on that item's update event. A flow is a start and finish pair. A new item gets its own lifecycle events. When two fit, copy the nearest existing event.
    4. **Two rows, one event.** Control list rows that send the same event with the same values get a value that tells them apart, or a reason nobody needs to.
    5. **Rules not followed.** Every plan or team rule the design does not follow is listed with its reason at the top of the open questions. The proposal shows the version that follows the rule and offers the other as an option.
+   6. **Item ids.** Every new event, and every reused event sent for a new moment, that is about a stored item sends that item's id, and its parent's id when the item lives inside another one. This includes events about time spent on an item (a session, a timer, a playback) and events where the item is only the context. If the nearest existing event leaves the id off, say so in one line instead of copying the gap.
 6. Return: a plan of what to reuse and what to create, every new event in a category, and **at least one metric you propose** (e.g. a conversion or drop-off funnel metric) tied to the problem the user named — propose the metric, don't just ask which one matters. Anchor every event back to the question it answers. Ask the user one of three things:
    - a) Do they have questions about decisions made?
    - b) Do they want to change something?
