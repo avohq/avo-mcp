@@ -91,24 +91,24 @@ Steps:
    - "Which one or two user funnels matter most right now (signup, checkout, onboarding, etc.)?"
    
    Wait for the user's answers before proposing structure. If answers are vague, push back: good tracking design starts from the question the data needs to answer.
-4. Propose a naming convention. Default to Avo's recommendation unless the user already has a convention or their analytics destination demands otherwise:
+4. Read the workspace's tracking plan audit rules (`get` with `type: "workspace_config"`: event naming, property naming, casing, and validation rules), so the convention you propose already fits them. Then propose a naming convention. Default to Avo's recommendation unless the rules, an existing convention or the analytics destination say otherwise:
    - Structure: object-action (e.g. `Signup Completed`)
    - Casing: Title Case
    - Tense: past tense
    
    Show the user one or two example events in their proposed convention, name the three dimensions explicitly (structure, casing, tense), and ask them to confirm or adjust. Capture the chosen convention so subsequent steps stay consistent.
 5. Propose a starting set of categories that mirror the funnels the user named. Pick a small subset (three to six) that match this product. Examples from the seed reference taxonomy: `Authentication`, `Purchase`, `Navigation`, `Search`. The full seed taxonomy adds `Onboarding`, `Cart`, `Wishlist`, `Subscription`, `Workspace`, `Gameplay` for breadth.
-6. For the highest-priority funnel, propose a starting set of events using the start-milestone-complete pattern from the seed taxonomy. Examples:
+6. If the team wants to map the user's path first, or shares screens, a Figma flow or a written flow, start there: lay out the journey for the highest-priority funnel (screens in order, every control and system moment on each, where each leads), confirm it, then give each step its event. Return it as a journey table (screen | step | event | property conditions | leads to) that pastes into a sheet, Confluence or a doc. The Avo MCP can't write journeys yet: the user imports the journey from Figma into the Avo app (or builds it there) and lets its AI create the triggers, using the table.
+7. For the highest-priority funnel, propose a starting set of events using the start-milestone-complete pattern from the seed taxonomy. Examples:
    - `Signup Started`, `Signup Step Completed`, `Signup Completed`
    - `Purchase Started`, `Purchase Step Completed`, `Purchase Completed`
    - `Onboarding Started`, `Onboarding Step Completed`, `Onboarding Completed`
    
    This makes drop-off visible by design.
-7. For each event, propose properties in three categories:
+8. For each event, propose properties in three categories:
    - **Event properties** specific to the action (e.g. `Authentication Method` on `Signup Completed`).
    - **User properties** describing state that persists across events (e.g. `Email`, `Subscription Status`).
    - **System properties** sent with all events (e.g. `Platform`, `App Version`).
-8. Read the workspace's tracking plan audit rules by calling `get` with `type: "workspace_config"` (which returns event naming, property naming, casing, and validation rules), and adjust proposed names to match.
 9. Return a complete proposal: convention, categories, events with descriptions, properties with descriptions and constraints, and **at least one metric you propose** (a conversion or drop-off funnel metric) tied to the funnel the user named. Anchor every event back to the problem or metric it serves. Ask the user one of:
    - a) Do they have questions about decisions made?
    - b) Do they want to change something?

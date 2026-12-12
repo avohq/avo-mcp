@@ -11,16 +11,19 @@ The goal of this skill is a team design skill (a SKILL.md) that a later designer
 
 ## 1. Read the plan
 
-Ask where the plan lives and read whatever the team has:
+Ask where the plan lives and read whatever the team has. The format doesn't matter: anything that says what is sent, when, with which properties and values, and where it goes is a plan, however it is laid out. The table lists common sources; for any other, find those four things and say which ones it doesn't hold. Teams often keep more than one (events in a sheet, flows in a doc, the truth in code); read them all and note where they disagree.
 
-| Source | How to read it |
+| Source | Read |
 |---|---|
-| Avo (MCP connected) | `list_workspaces`. List every event, property and variant with a structural `search` (no query, an `itemType`, and a filter every item matches, such as `customField: {kind: "none"}` plus a second listing with `{kind: "any"}`; page with `pageToken`). `get` a sample of events with `includePropertyDetails: true`, and properties for their allowed values. From `get { type: "workspace_config" }` read only the naming and audit rules; it can be large. List metrics with a structural search on main (semantic search can return other branches' items). For downstream: `search` destinations, sources and gateways, and `get` each gateway for its inputs and transformations. |
-| An export file | Avo, Amplitude Data, Mixpanel Lexicon or Segment Protocols exports (CSV or JSON), or a spreadsheet. Map its columns to event, description, property, type, allowed values, category, source. |
+| Avo, with the Avo MCP connected | `reading/avo.md` |
+| An export, a sheet or a document (Avo, Amplitude, Mixpanel or Segment exports, Google Sheets, Excel, Confluence, Notion, Google Docs, a PRD or wiki) | `reading/files-and-docs.md` |
+| Journeys and screen flows (Avo journeys, Figma or Miro flows, screenshots with notes, a journey table) | `reading/journeys.md` |
 | The code | Track calls (`track(`, `logEvent(`, `analytics.`, `capture(`, generated tracking functions). Allowed values come from enums and constants, labelled "inferred from code". This source has no descriptions; say so. |
 | Event data | A sample from a warehouse or analytics tool. It shows what is actually sent, not what was meant. |
 | Marketing platforms | GTM container exports, GA4 custom definitions and key events, Meta events, Google Ads conversion actions, AppsFlyer or Adjust events and postbacks, campaign and UTM sheets. Read each tag or conversion as: what starts it, what name and parameters it sends, whether it counts as a conversion. |
 | Destinations and mappings | Segment destination mappings and Functions, Avo destinations, name mappings, gateway transformations and allow lists, server-side GTM. Read each as: which upstream event and condition it takes, what it renames or derives, where it sends it. |
+
+Read only the files for the sources this team has.
 
 Ask whether the team wants patterns for what their product sends (upstream), what lands in marketing platforms (downstream), or both. A marketing team may only have the downstream side; that is a full plan to learn from. Platforms fix some names (GA4 `purchase`, Meta `Purchase`, `af_` events). Those follow the platform, so they never count as breaks and never set the team's casing.
 
@@ -41,6 +44,7 @@ Count everything. The team skill is only as good as its evidence, and the later 
 - Interactions: one event per surface with a type property, or one event per control; how values are named.
 - Where vs what: is the place an action started from kept in its own property?
 - Screens, drawers and tabs: how they are named and on which events.
+- Journeys, when there are any: how a screen and a step show up in events (a screen or page property, the screen in the event name, a condition that tells two steps apart), which steps send nothing, and which journeys are empty or contradict the plan (a cart step whose condition expects the product page). Journeys show where each event fires: use them for the screen and control patterns, and report the gaps as breaks.
 - Context: which ids, names, types and bundles say which item an event is about, whether events about something an item contains (a session on a task) also carry the item's ids, and whether context describes the thing acted on or the screen around it.
 - Counts (`Num X`, `X Count`, `Number of X`) and event-time state (`Current X`).
 - When a property applies only sometimes: a variant, a sometimes-sent property, or an explicit "none" value.
@@ -128,6 +132,7 @@ Old words not to use for new events: <deprecated words and what replaces them>.
 - Item lifecycle: <pattern, with example events>. Updates say what changed with <pattern>.
 - Interactions: <pattern>, values like `<examples>`. Where vs what: <pattern>.
 - Screens, drawers and tabs: <pattern>.
+- Journeys: <how a screen and a step show up in events, or that the team keeps no journeys>. <If the team designs the path first: new flows start from the journey table, then events.> A new screen or step joins the shared screen and interaction events above with a new value; it gets its own event only where the plan already names events per screen.
 - Context: <which ids and bundles every event about an item carries, including events about something the item contains>; they describe the thing acted on.
 - Counts: <pattern>. State at event time: <pattern>.
 - When a property only applies sometimes: <what the plan does, with its count, or that it has never needed this>.
@@ -158,7 +163,7 @@ A proposal is ready when all seven hold.
 3. **Every item has its lifecycle listed.** For each thing the feature touches, and each part a user can change on its own: created, changed, archived, deleted, restored, reused, checked in the product or code. A part with its own lifecycle is tracked <the plan's way>.
 4. **The simplest shape.** <the plan's order, e.g. a value before a property before an event>. Each piece of state is tracked in one place.
 5. **One value per control the user sees as different.** Where an action started is kept apart from what it was. Context describes the thing acted on.
-6. **Every control is listed, then tested.** Build the control list (every control and entry point, with its event and value) before proposing, and after building test it click by click with a debugger and the server log. One user action sends one event.
+6. **Every control is listed, then tested.** Build the control list (every control and entry point, with its event and value, from the screens, designs or journey) before proposing, and after building test it click by click with a debugger and the server log. One user action sends one event.
 7. **Downstream is checked.** For every reused event, new value and new event: what matches it on the way to marketing platforms, what must be added or changed, and what happens there if nothing changes. New data follows our default reach unless a reason is given. A change upstream (a new value, a property newly sent, a new source) can change what a downstream transformation, filter or function does with data that already flows: check each one that reads it. Every design still lists, by mapping name, the downstream changes it proposes: new parameters on existing mappings, and new mappings, conditions or conversions for new events. "It reaches nothing today" and "nobody asked for it" are findings, not designs. Like follows like: when an existing event or property of the same kind is mapped at a destination, propose the same for the new one, and when a mapped event gains a value or property, say for each of its mappings whether the mapping takes it. First check each addition against Never sent; anything listed there stays out, and the proposal says how. Data stays out of a destination only for a reason about that data or that destination. Every new property that holds personal data, and every new conversion or revenue moment, is named in the proposal with where it may go and how it is kept out elsewhere.
 
 ## Last pass, before you show the proposal
@@ -175,7 +180,7 @@ Names and descriptions are read by analysts and marketers, so use the product's 
 
 ## Proposal format
 1. Purpose: the questions the data must answer.
-2. Item lifecycle list and control list.
+2. Item lifecycle list and control list. For a flow of screens, the journey table instead of the control list: screen, step (control or moment), event and the property values that tell it apart, leads to.
 3. Events (reused or new), properties, changes to existing items, downstream changes, metrics.
 4. Test table: control or action, expected event and key values.
 <If the team uses Avo: then create a branch with the Avo MCP; a person merges it in the Avo app.>

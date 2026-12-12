@@ -40,9 +40,9 @@ Add a remote (streamable HTTP) MCP server to your client's config:
 
 ### `data-designer` — Work with an existing Avo tracking plan
 
-Explore, search, and design against an existing Avo tracking plan: look events / properties / metrics up by name, id, meaning, or structural filter; review, prioritize, and implement branches; design tracking for a new feature or PRD against what already exists; make small branch edits; and combine Avo with a connected data MCP (Amplitude, Mixpanel, PostHog, BigQuery, Snowflake, Databricks, Redshift) to diagnose tracking gaps.
+Explore, search, and design against an existing Avo tracking plan: look events / properties / metrics up by name, id, meaning, or structural filter; review, prioritize, and implement branches; design tracking for a new feature or PRD against what already exists; make small branch edits; and combine Avo with a connected data MCP (Amplitude, Mixpanel, PostHog, BigQuery, Snowflake, Databricks, Redshift) to diagnose tracking gaps. Designs can start from the events or from the journey (screens in order, from Figma, screenshots or an Avo journey), and return a journey table that pastes into a sheet or a doc.
 
-- Path: [`skills/data-designer/`](skills/data-designer/)
+- Path: [`skills/data-designer/`](skills/data-designer/) (`SKILL.md` plus `references/` it loads when a request needs them)
 
 ### `data-designer-new-plan` — Bootstrap a brand-new Avo tracking plan
 
@@ -52,9 +52,9 @@ Bootstrap a tracking plan from scratch in an empty or near-empty workspace: run 
 
 ### `tracking-plan-patterns`: Learn your plan's patterns and get a design skill of your own
 
-Read any tracking plan (Avo, Amplitude, Mixpanel, Segment Protocols, a spreadsheet, or the track calls in your code), find the rules it already follows with evidence for each, report where it breaks them, and write your team a data design skill that designs new tracking in those patterns. Works with or without Avo.
+Read any tracking plan in any format (Avo, Amplitude, Mixpanel, Segment Protocols, a spreadsheet, a Confluence or Notion page, journeys and screen flows, or the track calls in your code), find the rules it already follows with evidence for each, report where it breaks them, and write your team a data design skill that designs new tracking in those patterns. Works with or without Avo.
 
-- Path: [`skills/tracking-plan-patterns/`](skills/tracking-plan-patterns/)
+- Path: [`skills/tracking-plan-patterns/`](skills/tracking-plan-patterns/) (`SKILL.md` plus `reading/` notes per source)
 
 ## Use as a Claude Code plugin
 
