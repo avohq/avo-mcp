@@ -223,11 +223,11 @@ Keep phrasing tool-agnostic. Refer to "the connected data MCP" in user-facing me
 Gotchas from real branch writes. Check them before and after every `save_items` batch.
 
 - **Event names are built from parts.** An event create needs `fields.nameComponents` as a list of `{componentName, componentValue}` matching the workspace's enforced name structure (from `workspace_config`), not only `name`. Call `describe_tool(tool:"save_items", type:"event", op:"create")` for the exact shape.
-- **Categories and group types come second.** They can't be attached to an event created in the same batch: create first, then add them with `op: "update"` in a second batch, using the real ids the first batch returned.
+- **Categories and group types come second.** They can't be attached to an event created in the same batch: create first, then add them with `op: "update"` on the event's real id in a second batch. `addCategories` and `addGroupTypes` take names (or a `$tmp:` of a category created in the same batch), not ids.
 - **Destinations come with the source.** A new event on a source gets that source's default destinations. Read the event back after creating it and confirm its destinations match the design (default reach, never-sent rules); fix any that don't.
 - **Semantic search can fail.** `search` with `query` can return an HTTP 500. Retry with other words, or fall back to filter mode and `get` by exact name, before concluding an item doesn't exist.
 - **Owners and stakeholders are workspace-wide.** Setting them applies to the whole workspace at once, not only to the branch. Never set them without the plan owner's word; leave the warning in the audit instead.
-- **Read the branch back.** After writing, `get` the branch with `include: ["all_changes"]` and report the audit result (errors and warnings) with the summary.
+- **Read the branch back.** After writing, `get` the branch with `include: ["overview", "all_changes", "audit"]` (`include` replaces the default, so without `audit` no audit comes back) and report the audit result (errors and warnings) with the summary.
 
 ---
 

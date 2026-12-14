@@ -90,7 +90,7 @@ Counts show what the plan does, not how strict the team wants to be or which hab
 6. **Downstream**, when there is any: which conversions matter most; whether new data reaches platforms by default or only when asked (give today's count); what must never reach each destination; whether a new moment the business pays for or optimizes on gets its own conversion.
 7. **Personal data and conversion value**, always, even with no downstream setup: which properties hold personal data and where they may go, and which events are conversions or carry revenue. Teams that accept personal data in one tool usually have a reason (a messaging tool needs emails); ask for it so the skill can say when it applies.
 8. **Four shapes every design runs into**, always, because a designer otherwise has to stop and ask the owner. Give the plan's own example with each, or say the plan has none:
-   - **State changes:** "When something flips between two states, such as resolved and reopened, do you want one event with a status property, or one event per state?"
+   - **State changes:** "When a user flips a status field on an item between two values, such as resolved and reopened, do you want one event with a status property, or one event per state?" Say that lifecycle and flow pairs (archive and restore, open and close, start and complete) are not part of the question, and keep their own events unless the team says otherwise.
    - **Entry method:** "When users can start the same action in more than one way, such as a keyboard shortcut and a toolbar button, where should that go: a property on the event for the thing created, or its own event? Do you already have a property for it?"
    - **Modes and tools:** "Which events fire when a user switches mode or tool, and do they fire for the shortcut, the button, or both?" Where a repo is available, check the answer against the code and record what the code does; if the two differ, say so in the read-back.
    - **Words in names:** "Are there internal words that should stay out of event names because users never see them?" (for example a code word like "thread" for what users see as comments)
@@ -141,7 +141,7 @@ Old words not to use for new events: <deprecated words and what replaces them>.
 - Context: <which ids and bundles every event about an item carries, including events about something the item contains>; they describe the thing acted on.
 - Counts: <pattern>. State at event time: <pattern>.
 - When a property only applies sometimes: <what the plan does, with its count, or that it has never needed this>.
-- State changes: <one event with a status property, or one event per state; example; who set it>.
+- State changes: <for a status field on an item, one event with a status property or one event per state; example; who set it. Lifecycle and flow pairs keep their own events.>
 - How an action was started (shortcut, button, drag): <property on the event for the thing created, naming the existing property, or its own event; example; who set it>.
 - Modes and tools: <which events fire on a mode or tool switch, for the shortcut, the button or both, and what the code does; example>.
 - Words kept out of names: <internal words users never see, and the word to use instead; who set it>.
