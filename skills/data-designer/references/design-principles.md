@@ -67,7 +67,7 @@ A naming convention may also include a set of allowed words. For example: "alway
 
 ### Item lifecycle and verbs
 
-Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code; do not guess.
+Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code. When the feature is not built yet and neither exists, ask the owner to confirm the intended lifecycle; do not guess.
 
 | Question | Why it matters |
 |---|---|

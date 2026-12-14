@@ -122,7 +122,7 @@ Steps:
    - c) Should we proceed to create a branch?
 11. Branch on the user's response:
     - a) **Have questions** → return the reasoning behind the decisions made, then re-ask.
-    - b) **Want to change something** → take the change, update the plan, and re-ask.
+    - b) **Want to change something** → take the change, update the plan, run the last pass (step 9) again on every changed or added event, and re-ask.
     - c) **Proceed to create a branch:**
        1. `workflow` with `action: create_branch` → returns `branchId`.
        2. `describe_tool(tool:"save_items", type:"<type>", op:"create")` for each type you are about to write, then `save_items` (batch, max 50 items) with the planned categories, events, properties, and metrics as `{op, type, name, tempId?, fields}` items. Use `tempId` for forward references inside the batch (a new property gets `tempId: "prop_new_1"`; a new event lists `"$tmp:prop_new_1"` in `fields.properties`). Batch aggressively — one call with many items beats many calls. Categories cannot be attached to an event created in the same batch; attach them with an `update` in a follow-up call.
