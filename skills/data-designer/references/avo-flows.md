@@ -12,6 +12,7 @@ Contents:
 - Flow 10: Review a branch
 - Flow 11: Implement a branch
 - Flow 12: Analyze data (cross-MCP)
+- Avo MCP write notes
 - Tool selection cheatsheet
 
 ---
@@ -214,6 +215,19 @@ Steps:
 8. On approval: drop into Flow 7 at the "proceed to create a branch" step.
 
 Keep phrasing tool-agnostic. Refer to "the connected data MCP" in user-facing messages, not a specific vendor, so the same flow works regardless of stack.
+
+---
+
+## Avo MCP write notes
+
+Gotchas from real branch writes. Check them before and after every `save_items` batch.
+
+- **Event names are built from parts.** An event create needs `fields.nameComponents` as a list of `{componentName, componentValue}` matching the workspace's enforced name structure (from `workspace_config`), not only `name`. Call `describe_tool(tool:"save_items", type:"event", op:"create")` for the exact shape.
+- **Categories and group types come second.** They can't be attached to an event created in the same batch: create first, then add them with `op: "update"` in a second batch, using the real ids the first batch returned.
+- **Destinations come with the source.** A new event on a source gets that source's default destinations. Read the event back after creating it and confirm its destinations match the design (default reach, never-sent rules); fix any that don't.
+- **Semantic search can fail.** `search` with `query` can return an HTTP 500. Retry with other words, or fall back to filter mode and `get` by exact name, before concluding an item doesn't exist.
+- **Owners and stakeholders are workspace-wide.** Setting them applies to the whole workspace at once, not only to the branch. Never set them without the plan owner's word; leave the warning in the audit instead.
+- **Read the branch back.** After writing, `get` the branch with `include: ["all_changes"]` and report the audit result (errors and warnings) with the summary.
 
 ---
 

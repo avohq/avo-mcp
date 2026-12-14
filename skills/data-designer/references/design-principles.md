@@ -75,6 +75,8 @@ Before naming anything, list every item the feature touches (the main object and
 | When it is taken away, does it go to an archive, can it be restored, or is it gone? | Decides the verb: `Archived` (it has an archive and can come back), `Deleted` (it is gone), `Removed` (taken off another item that still exists, like a property removed from an event). |
 | Does it live in one place, or can it be reused across items? | A reusable item has its own lifecycle; a part that lives in one place may be a configure action on its parent. |
 
+**A state that flips is one event.** For paired actions that move an item between two states (resolve and reopen, pin and unpin, mute and unmute), default to one event with a status property (`Comment Status Updated` with `Comment Status`: `Resolved`, `Open`), not two events. One event keeps the history of one item in one place and halves the names to maintain. Split only when the two sides carry different properties, and then prefer variants.
+
 Then match the plan's own verbs: look at how comparable items are named (`X Created`, `X Updated`, `X Archived`, `X Deleted`) and use the same words with the same meaning. If the workspace naming rules (`workspace_config`) are missing a word the plan already uses, say so and let the user add it, rather than picking a less accurate word to pass the audit.
 
 **A part with its own lifecycle gets its own events.** When a part of an item can be created, changed and deleted on its own, and someone will ask how often that happens, give it its own `Created` / `Updated` / `Deleted` events (with an update action property), following the closest existing pattern in the plan. Folding it into the parent's configure event as one "Update X" action loses which part changed and where. This does not contradict "Build deep events": a field of one item (a profile's name or birth date) is still a configure action on that item; a part that has its own id, can exist many times on its parent, and is added and deleted on its own (a rule on a pipeline step, a node in a journey) is an item.
@@ -91,6 +93,8 @@ When a new need comes up, try these in order and stop at the first that works:
 Also check whether an existing property already answers the question (a screen name, a location, a tab) before adding one.
 
 **Reuse interaction events across features.** If part of a new screen works like a screen that already has its own event (a setup screen with copy and download buttons, a search box, a share dialog), send that existing event with the new item as context. Do not copy its values onto the new screen's interaction event.
+
+**Put "how it was started" on the outcome.** How the user began making something (keyboard shortcut, toolbar button, drag) is a property on the event for the thing that was created, reusing the plan's creation-method property if it has one (`Journey Item Creation Method`). Do not add a mode-activated or button-clicked event only to carry it. If the plan already sends a mode event for that key or toolbar (a hotkey mode), a new mode joins it with a new value; it does not get a second event.
 
 **Track each piece of state in one place.** If the drawer-open event carries the tab, switching tabs sends that event again with the new tab; do not also add tab values to an interaction event.
 
@@ -164,12 +168,13 @@ If two platforms could send it on subtly different moments, disambiguate in plai
 
 Names and descriptions are read by analysts, PMs, and other data consumers who don't know — and shouldn't need to know — how the feature is built. Name and describe every item in the product's user-facing vocabulary, never the implementation's.
 
-When designing from a spec or codebase, the jargon lives in the code and easily gets forwarded into names and descriptions. Watch for four kinds of leaked jargon:
+When designing from a spec or codebase, the jargon lives in the code and easily gets forwarded into names and descriptions. Watch for five kinds of leaked jargon:
 
 - **Algorithm / model names** — the ranking method, scoring formula, or library name.
 - **Internal field or column names** — a code identifier or DB column lifted straight into a property name.
 - **Engineering status enums** — raw backend state values (e.g. `DEGRADED`, `FALLBACK`) copied verbatim.
 - **Statistics / ops shorthand** — `p90`, `stddev`, "distribution", raw unit names.
+- **Implementation nouns**: words for how the product is built that users never see, such as `Thread` for the comments on a step. Use the word the user sees in the product (`Comment`), and keep the code's noun out of event names unless the product shows it.
 
 A data consumer who meets one of these opens the item and asks "what does this word mean?" — exactly the review feedback that sends a branch back.
 

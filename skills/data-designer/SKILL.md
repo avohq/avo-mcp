@@ -75,12 +75,15 @@ Use for any request to create or design tracking in a workspace that already has
 
 **What the proposal rests on, and why:**
 - **A purpose.** Tracking designed to the feature rather than to a question ends up unused. If the problems, goals or target metrics are missing, ask ("What problems is this update solving? Which metrics should it move?") and wait when the user is there; otherwise state the purpose you are designing for.
-- **The workspace rules.** `get { type: "workspace_config" }` returns the naming, casing and validation rules. State the casing, structure, tense and word choice you will follow; if none are configured, say you are using Avo's default.
+- **The workspace rules.** `get { type: "workspace_config" }` returns the naming, casing and validation rules, including the enforced name structure and the allowed action words. Read them before naming anything, and state the casing, structure, tense and word choice you will follow; if none are configured, say you are using Avo's default. Event names in a brief or a ticket are the author's intent, not final names: rename them to fit these rules and the plan's patterns, and say so.
 - **Recon with both lenses.** A semantic `search` (by meaning) and a structural filter `search` (by `categories` / `sources` / `properties`, no `query`) surface different items; `get` the promising hits. Two items with one meaning split analysis, so reuse what exists. Do this even for a one-line prompt.
+- **Recon by surface, not only by feature.** A feature's name rarely matches the events it should join. Also search for events on the same screen, the same toolbar, the same mode and the same object (a new comment mode in the journey builder joins the builder's existing mode event, `Journey Hotkey Mode Activated`, not a new comment event). Every event found this way goes in the proposal under "Considered for reuse", with the reason for each one not reused. Semantic search can return an HTTP 500: retry with other words before concluding nothing exists.
+- **How it is tracked today, from the code.** The plan says what exists; only the code says when it is sent. When a repo is available, find where every event you plan to reuse or extend is sent and write down which user actions send it today. Also read what the code puts in its name, email and id properties, and flag any property whose value holds different data than its name says (an `Author Display Name` filled with the email is personal data under another name). When no repo is available, say the table is from the plan only.
+- **Unmerged work.** Someone may have started this already. List open branches whose name or description matches the feature area (`list_branches` with a filter; do not fetch every branch) and compare each with main: what shipped under another name, what is still missing. Ask the user once whether they have an older branch for this before designing.
 - **The plan's own patterns** for names, properties and shapes, as `references/design-principles.md` ("Match existing patterns first") describes. Where several patterns exist, propose the most common and show the others. When nothing comparable exists, `examples/seed-taxonomy-reference.json` has naming, category and funnel patterns.
 
 **Done when** the proposal has:
-1. What to reuse and what to create, every new event in a category, each event tied to the question it answers.
+1. At the top, a short **How it is tracked today** table (event, the user actions that send it today, from the code or "plan only"), then **Considered for reuse** (each nearby event with its reason), then what to reuse and what to create, every new event in a category, each event tied to the question it answers.
 2. **At least one metric you propose** (a conversion or drop-off funnel metric) for the problem the user named; propose it rather than ask which one matters.
 3. The two review lists from `references/design-principles.md`, shown with it:
    - **Item lifecycle**: each item the feature touches, and whether it can be created, changed, archived or deleted, restored, or reused, checked in the product.
@@ -94,12 +97,17 @@ Use for any request to create or design tracking in a workspace that already has
    5. **Rules not followed.** Every plan or team rule the design does not follow is listed with its reason at the top of the open questions. The proposal shows the version that follows the rule and offers the other as an option.
    6. **Item ids.** Every new event, and every reused event sent for a new moment, that is about a stored item sends that item's id, and its parent's id when the item lives inside another one. This includes events about time spent on an item (a session, a timer, a playback) and events where the item is only the context. If the nearest existing event leaves the id off, say so in one line instead of copying the gap.
 
+5. **At most three open questions**, first, each a decision only the owner can make, each with your recommendation. Before listing a question, try to answer it from the plan or the code. Everything else is written as a decision you made, with its reason, so the owner can overrule it. Rules not followed (last pass, step 5) count toward the three.
+
 End by asking whether the user has questions about the decisions, wants changes, or wants a branch. Answer questions with the reasoning, fold in changes, and ask again.
 
 **Creating the branch** (these steps are in order):
 1. `workflow` with `action: create_branch` → returns `branchId`.
 2. `describe_tool(tool:"save_items", type:"<type>", op:"create")` for each type you are about to write, then `save_items` (batch, max 50 items) with the planned events, properties, and variants as `{op, type, name, tempId?, fields}` items. Use `tempId` for forward references inside the batch.
-3. Return a summary with a link to the branch, recommend reviewing it, and ask whether they want it set to "ready for review" with reviewers. The user does that in the Avo app.
+3. Read the branch back (`get` with `type: "branch"`, `include: ["all_changes"]`) and each new event: confirm its sources and destinations (new events on a source get that source's default destinations) and report the branch's audit result. The write gotchas are in `references/avo-flows.md` ("Avo MCP write notes").
+4. Return a summary with a link to the branch, recommend reviewing it, and ask whether they want it set to "ready for review" with reviewers. The user does that in the Avo app.
+
+**Hand-off to code.** End with what the code needs before it can use the new events: the exact pull command for each source in the repo (for example `avo pull --branch <branch name> <source name>`), whether the avo CLI is signed in where the code runs (`avo whoami`), and, if it is not, who has to run the pull. Say plainly that code using the new events is blocked until the pull is done.
 
 ---
 
