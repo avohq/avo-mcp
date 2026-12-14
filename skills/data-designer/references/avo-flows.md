@@ -185,7 +185,7 @@ Steps:
 3. If the user specified a source in their prompt: skip to step 5.
 4. If no source was specified: return the list of sources and ask which source(s) they want the diff for. Wait for the user to specify.
 5. `get` with `type: "branch"`, `branchId`, `include: ["code_snippets"]`, and `sourceId` for the requested source. One source at a time; this call is expensive.
-6. Agent implements the branch changes locally and commits them. Before calling it done, build a **test table** from the design's control list: one row per control or backend action, with the expected event and key property values. Test each row in the running app with the source's debugger (or the Avo Inspector stream), and check backend events in the server log. One user action should send exactly one event; record pass or fail per row and fix what fails. **Do not push automatically.** Summarize what was committed (files touched, commit message) and ask the user to confirm before running `git push`. If the user prefers a patch-only path (no commit, no push), offer to leave the changes uncommitted in the working tree instead.
+6. Agent implements the branch changes locally and commits them. Before calling it done, build a **test table** from the design's control list: one row per control or backend action, with the expected event and key property values. Test each row in the running app with the source's debugger (or the Avo Inspector stream), and check backend events in the server log. Each action should send the events and counts the design lists for it, no more (one user action, one event, unless the design says otherwise); record pass or fail per row, fix what fails and commit the fixes before the next step. **Do not push automatically.** Summarize what was committed (files touched, commit message) and ask the user to confirm before running `git push`. If the user prefers a patch-only path (no commit, no push), offer to leave the changes uncommitted in the working tree instead.
 7. On user confirmation: push to git, with the test table in the pull request. Peer review happens in the customer's git workflow.
 8. Once the git branch is merged: ask the user if they want to merge the Avo branch (only when all branches are fully implemented), or ask whether to push the source changes into a different branch to merge. Provide the link to the diff view of the branch.
 9. The user clicks the link and merges from the Avo app.
@@ -212,7 +212,7 @@ Steps:
 5. If the data returns gaps or anomalies that look like a tracking-plan issue: report what's missing. Example: "One of the signup events is missing the `Platform` property."
 6. Suggest drafting an Avo branch to fix the gap. Example: "Add the `Platform` property to the [event]."
 7. Wait for the user to approve the plan.
-8. On approval: drop into Flow 7 at the "proceed to create a branch" step.
+8. On approval: run Flow 7 from its start (team skill, recon, last pass), and ask for approval of the checked proposal before creating the branch.
 
 Keep phrasing tool-agnostic. Refer to "the connected data MCP" in user-facing messages, not a specific vendor, so the same flow works regardless of stack.
 

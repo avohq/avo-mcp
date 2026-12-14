@@ -208,7 +208,7 @@ A naming convention may also include a set of allowed words. For example: "alway
 
 ### Item lifecycle and verbs
 
-Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code; do not guess.
+Before naming anything, list every item the feature touches (the main object and each part of it that a user can change on its own) and what can happen to it. Check each answer in the product or the code. When neither exists yet (a written flow for a feature not built), ask the user to confirm the lifecycle; do not guess.
 
 | Question | Why it matters |
 |---|---|
@@ -245,7 +245,7 @@ Event names describe the action, not the widget (see "Track actions, not UI elem
 
 ### Keep the review out of the descriptions
 
-The lifecycle list, the control list and any notes about the code are working material for the review. They are not descriptions. Names and descriptions still follow "Write for the data consumer, not the implementation": no mention of the backend, the API, retries, timeouts, units the code uses, or which system sends the event (that belongs in the event's sources). Translate status words from the spec into what the user experienced; do not upper-case or title-case them.
+The lifecycle list, the control list and any notes about the code are working material for the review. They are not descriptions. Names and descriptions still follow "Write for the data consumer, not the implementation": no mention of the backend, the API, retries, timeouts, internal units the user never sees, or which system sends the event (that belongs in the event's sources). Say the unit of each reported number in plain words (seconds, items). Translate status words from the spec into what the user experienced; do not upper-case or title-case them.
 
 ### Context describes the thing acted on
 
@@ -333,7 +333,7 @@ Renaming a Boolean to a two-value enum does not escape the trap — an enum whos
 - Belongs to a category that matches a funnel or product area.
 - Either at the start, the end, or a meaningful milestone of a funnel. Not both random and orphaned.
 - Every item the feature touches has its lifecycle listed (created, changed, archived or deleted, reused), and the verbs match the plan's.
-- No value is sent from two different controls, and "where" and "what" are separate properties.
+- No value is sent from two different controls, unless they are two ways to do the same thing and the design says so; "where" and "what" are separate properties.
 - Context properties describe the thing acted on, not the screen around it.
 - The simplest shape was used: a value (including an explicit "none") before a variant, a variant before a sometimes-sent property.
 
@@ -371,7 +371,7 @@ Agents put type-specific fields (`propertyType`, `properties`, `set`, …) direc
 
 The first call to a write tool of a session opens a browser. On a headless or automated setup this fails; surface the error rather than retrying.
 
-Agents lump different controls into one value (`Open picker` for two pickers, one location for three entry points), so the data cannot tell them apart. Run the control list in the design review and split any value sent from two controls.
+Agents lump different controls into one value (`Open picker` for two pickers, one location for three entry points), so the data cannot tell them apart. Run the control list in the design review and split any value sent from two different controls (two ways to do the same thing, such as a Close link and the Esc key, can share one when the design says so).
 
 Agents send the screen's item as the context of an event instead of the item the user acted on (the parent page instead of the sub-item card). Check each context property against the thing being clicked.
 
