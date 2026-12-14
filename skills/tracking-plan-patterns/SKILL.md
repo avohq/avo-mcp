@@ -80,7 +80,7 @@ Show the user a short patterns report: each rule with its count (full or sampled
 
 ### Interview the team
 
-Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 12 questions, each answerable in a word or a line, then wait for the answers. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
+Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 15 questions (the four in item 8 always count), each answerable in a word or a line, then wait for the answers. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
 
 1. **Strictness, one rule per question, close calls first.** "Always (Must), usually (Prefer), or either is fine (Either)?" Include the exceptions in the question so the answer covers them.
 2. **Old habits.** For each strong majority that might be on its way out (a verb or shape the newest events no longer use): "is this still how you do it, or is it being phased out?" A majority can be a deprecated habit.
@@ -89,7 +89,12 @@ Counts show what the plan does, not how strict the team wants to be or which hab
 5. **Shared events.** Name the events several features already send and ask: "When a new feature has a moment like this, should it send this same event with a new value (so one report covers all features), or get its own event?"
 6. **Downstream**, when there is any: which conversions matter most; whether new data reaches platforms by default or only when asked (give today's count); what must never reach each destination; whether a new moment the business pays for or optimizes on gets its own conversion.
 7. **Personal data and conversion value**, always, even with no downstream setup: which properties hold personal data and where they may go, and which events are conversions or carry revenue. Teams that accept personal data in one tool usually have a reason (a messaging tool needs emails); ask for it so the skill can say when it applies.
-8. **Anything missing:** "Is there a rule you want every new design to follow that the plan doesn't show?"
+8. **Four shapes every design runs into**, always, because a designer otherwise has to stop and ask the owner. Give the plan's own example with each, or say the plan has none:
+   - **State changes:** "When something flips between two states, such as resolved and reopened, do you want one event with a status property, or one event per state?"
+   - **Entry method:** "When users can start the same action in more than one way, such as a keyboard shortcut and a toolbar button, where should that go: a property on the event for the thing created, or its own event? Do you already have a property for it?"
+   - **Modes and tools:** "Which events fire when a user switches mode or tool, and do they fire for the shortcut, the button, or both?" Where a repo is available, check the answer against the code and record what the code does; if the two differ, say so in the read-back.
+   - **Words in names:** "Are there internal words that should stay out of event names because users never see them?" (for example a code word like "thread" for what users see as comments)
+9. **Anything missing:** "Is there a rule you want every new design to follow that the plan doesn't show?"
 
 Their answers win over the counts, and the skill shows where they did.
 
@@ -105,7 +110,7 @@ Then close with one sweep: "Here are the N other rules I took from your plan wit
 
 ## 3. Write the team's design skill
 
-Write the SKILL.md from the template below and give it to the user to save (propose it as a skill where the client can save skills). Every line describes this plan, not good practice in general: each convention, shape and word meaning rests on a count or a named example, and a template line the plan contradicts or doesn't show is rewritten the plan's way or left out. Mark each rule **Must** (new tracking follows it), **Prefer** (follow unless the feature gives a stated reason), **Either**, or **from the plan, not asked** (Prefer). Add any rule the team gave in the interview, in their words. Keep it under 300 lines, and keep the plan's inventory out: rules and a few examples only. The seven checks are filled from the plan too: every blank needs a count or a named event. In check 3, "a part with its own lifecycle is tracked <the plan's way>" needs an existing part that has its own events; if the plan has none, write what the plan does with parts and stop there ("A field of an item is a new `updated_field` value on `Updated <item>`. The plan has no part with its own events; ask the team before adding one."). If you think the plan's way is worse than an alternative, say so in the report, not in the skill.
+Write the SKILL.md from the template below and give it to the user to save (propose it as a skill where the client can save skills). Every line describes this plan, not good practice in general: each convention, shape and word meaning rests on a count or a named example, and a template line the plan contradicts or doesn't show is rewritten the plan's way or left out. Every rule carries one real example from the plan (an existing event or property name, or the team's own example from the interview) and says who set it: asked in the interview (with the person's name) or read from the plan (**from the plan, not asked**). Mark each rule **Must** (new tracking follows it), **Prefer** (follow unless the feature gives a stated reason), **Either**, or **from the plan, not asked** (Prefer). Add any rule the team gave in the interview, in their words. Keep it under 300 lines, and keep the plan's inventory out: rules and a few examples only. The seven checks are filled from the plan too: every blank needs a count or a named event. In check 3, "a part with its own lifecycle is tracked <the plan's way>" needs an existing part that has its own events; if the plan has none, write what the plan does with parts and stop there ("A field of an item is a new `updated_field` value on `Updated <item>`. The plan has no part with its own events; ask the team before adding one."). If you think the plan's way is worse than an alternative, say so in the report, not in the skill.
 
 ```markdown
 ---
@@ -136,6 +141,10 @@ Old words not to use for new events: <deprecated words and what replaces them>.
 - Context: <which ids and bundles every event about an item carries, including events about something the item contains>; they describe the thing acted on.
 - Counts: <pattern>. State at event time: <pattern>.
 - When a property only applies sometimes: <what the plan does, with its count, or that it has never needed this>.
+- State changes: <one event with a status property, or one event per state; example; who set it>.
+- How an action was started (shortcut, button, drag): <property on the event for the thing created, naming the existing property, or its own event; example; who set it>.
+- Modes and tools: <which events fire on a mode or tool switch, for the shortcut, the button or both, and what the code does; example>.
+- Words kept out of names: <internal words users never see, and the word to use instead; who set it>.
 - Shared events to reuse: <each by name, what it covers, how a new feature joins it>. A control joins the shared event for the screen it sits on and the item it acts on.
 - Shared properties, bundles, system properties: <list>. Variants: <when and how named>.
 - Before/after and origin vs location: <pattern>. Our words: <plan word> for <product word>.
@@ -186,7 +195,7 @@ Names and descriptions are read by analysts and marketers, so use the product's 
 <If the team uses Avo: then create a branch with the Avo MCP; a person merges it in the Avo app.>
 ```
 
-**Done means:** every line in the team skill has its count or named example; nothing in the plan contradicts a Must; no absence is written as a rule; no shape on 3 or more events sits under exceptions and no 1-2 event shape is a rule; every shared event and every rule in your report appears in the skill; and every rule nobody confirmed carries "from the plan, not asked"; no check line, exception or rule rests only on a "no strong view" answer; every answer that went against a strong count is marked as the team overruling the plan; and the team saw the read-back before the skill was written. Read the skill against the plan once for these before handing it over.
+**Done means:** every line in the team skill has its count and one real example, and says who set it (asked, or from the plan, not asked); the skill states the team's answer on state changes, entry method, modes and tools, and words kept out of names; nothing in the plan contradicts a Must; no absence is written as a rule; no shape on 3 or more events sits under exceptions and no 1-2 event shape is a rule; every shared event and every rule in your report appears in the skill; and every rule nobody confirmed carries "from the plan, not asked"; no check line, exception or rule rests only on a "no strong view" answer; every answer that went against a strong count is marked as the team overruling the plan; and the team saw the read-back before the skill was written. Read the skill against the plan once for these before handing it over.
 
 If the user has a feature to design now, follow the skill you just wrote. With the Avo MCP connected, the **data-designer** skill covers branch writes; the team skill's conventions win over its defaults.
 
