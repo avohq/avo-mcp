@@ -98,7 +98,7 @@ Steps:
    
    Show the user one or two example events in their proposed convention, name the three dimensions explicitly (structure, casing, tense), and ask them to confirm or adjust. Capture the chosen convention so subsequent steps stay consistent.
 5. Propose a starting set of categories that mirror the funnels the user named. Pick a small subset (three to six) that match this product. Examples from the seed reference taxonomy: `Authentication`, `Purchase`, `Navigation`, `Search`. The full seed taxonomy adds `Onboarding`, `Cart`, `Wishlist`, `Subscription`, `Workspace`, `Gameplay` for breadth.
-6. If the team wants to map the user's path first, or shares screens, a Figma flow or a written flow, start there: lay out the journey for the highest-priority funnel (screens in order, every control and system moment on each, where each leads), confirm it, then give each step its event. Return it as a journey table (screen | step | event | property conditions | leads to) that pastes into a sheet, Confluence or a doc. The Avo MCP can't write journeys yet: the user imports the journey from Figma into the Avo app (or builds it there) and lets its AI create the triggers, using the table.
+6. If the team wants to map the user's path first, or shares screens, a Figma flow or a written flow, start there: lay out the journey for the highest-priority funnel (screens in order, every control and system moment on each, where each leads), confirm it, then give each step its event. Return it as a journey table (screen | step | event | property conditions | leads to) that pastes into a sheet, Confluence or a doc. The Avo MCP can't write journeys yet: the user imports the journey from Figma into the Avo app (or builds it there) and lets its AI create the triggers, using the table. With a journey, step 7's funnel events are the events of the journey's steps: one funnel, not a second list.
 7. For the highest-priority funnel, propose a starting set of events using the start-milestone-complete pattern from the seed taxonomy. Examples:
    - `Signup Started`, `Signup Step Completed`, `Signup Completed`
    - `Purchase Started`, `Purchase Step Completed`, `Purchase Completed`
@@ -109,11 +109,18 @@ Steps:
    - **Event properties** specific to the action (e.g. `Authentication Method` on `Signup Completed`).
    - **User properties** describing state that persists across events (e.g. `Email`, `Subscription Status`).
    - **System properties** sent with all events (e.g. `Platform`, `App Version`).
-9. Return a complete proposal: convention, categories, events with descriptions, properties with descriptions and constraints, and **at least one metric you propose** (a conversion or drop-off funnel metric) tied to the funnel the user named. Anchor every event back to the problem or metric it serves. Ask the user one of:
+9. Run the last pass, one new event at a time (the same steps as the data-designer skill's last pass):
+   1. **Nearest event.** Name the closest event already in the plan or, in an empty plan, in the seed taxonomy, and use its verb, shape and property pattern, or give the reason in one line.
+   2. **Word check.** If the description says what one of the chosen action words means, the name uses that word. A button label is not a reason for a new verb.
+   3. **Field, flow or item.** A field of an item is a value on that item's update event. A flow is a start and finish pair. A new item gets its own lifecycle events.
+   4. **Two rows, one event.** Controls that send the same event with the same values get a value that tells them apart, or a reason nobody needs to.
+   5. **Rules not followed.** Every convention or workspace rule the design does not follow is listed with its reason at the top of the proposal.
+   6. **Item ids.** Every event about a stored item sends that item's id, and its parent's id when the item lives inside another one.
+10. Return a complete proposal: convention, categories, events with descriptions, properties with descriptions and constraints, and **at least one metric you propose** (a conversion or drop-off funnel metric) tied to the funnel the user named. Anchor every event back to the problem or metric it serves. Ask the user one of:
    - a) Do they have questions about decisions made?
    - b) Do they want to change something?
    - c) Should we proceed to create a branch?
-10. Branch on the user's response:
+11. Branch on the user's response:
     - a) **Have questions** → return the reasoning behind the decisions made, then re-ask.
     - b) **Want to change something** → take the change, update the plan, and re-ask.
     - c) **Proceed to create a branch:**

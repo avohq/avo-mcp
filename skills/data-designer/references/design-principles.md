@@ -204,7 +204,7 @@ Renaming a Boolean to a two-value enum does not escape the trap — an enum whos
 - Belongs to a category that matches a funnel or product area.
 - Either at the start, the end, or a meaningful milestone of a funnel. Not both random and orphaned.
 - Every item the feature touches has its lifecycle listed (created, changed, archived or deleted, reused), and the verbs match the plan's.
-- No value is sent from two different controls, and "where" and "what" are separate properties.
+- No value is sent from two different controls, unless they are two ways to do the same thing and the design says so; "where" and "what" are separate properties.
 - Context properties describe the thing acted on, not the screen around it.
 - The simplest shape was used: a value (including an explicit "none") before a variant, a variant before a sometimes-sent property.
 
