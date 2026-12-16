@@ -39,6 +39,8 @@ Count everything. The team skill is only as good as its evidence, and the later 
 
 **Action words.** List every verb the plan uses with this plan's meaning and one example, read from descriptions and neighbouring events, including verbs used once (what "Prompted" means here can differ from the dictionary). Teams usually mean: Initiated/Started = began a flow that may not finish; Created = a new item exists; Updated/Configured = an item changed, often with an action property saying what; Archived = can come back; Deleted = gone; Removed = taken off another item that still exists; Opened/Viewed = shown; Interaction = something done on a surface, with a type property; Completed = a flow finished. Note where this plan differs and any word used two ways. If the plan has written naming rules (Avo `workspace_config`, a style guide), say for each setting what it enforces and what it leaves open, and list rules the plan breaks and practices the rules don't write down.
 
+**Name parts and near-duplicates.** Split every event name into its words, by spaces, symbols and capital letters. Mark the action (the verb, in any tense, also when it is misspelled), the object (the rest), and any other part that sits in a fixed place, such as a prefix or a platform. Count each order of the parts ("object then action: 212 of 240"), each tense and each casing. Then list every action and every object with its count, and group the near-duplicates: the same word in another casing or tense, likely typos, and words this plan uses for the same thing (checkout, purchase and transaction; signup and registration). Group whole event names that mean the same moment too. Never merge a group yourself: each one is a question for the team.
+
 **Shapes.**
 - Item lifecycles: for each kind of item users create, which of Created / Updated / Archived / Deleted (or the plan's words) exist, and how an update says what changed.
 - Interactions: one event per surface with a type property, or one event per control; how values are named.
@@ -84,7 +86,7 @@ Counts show what the plan does, not how strict the team wants to be or which hab
 
 1. **Strictness, one rule per question, close calls first.** "Always (Must), usually (Prefer), or either is fine (Either)?" Include the exceptions in the question so the answer covers them.
 2. **Old habits.** For each strong majority that might be on its way out (a verb or shape the newest events no longer use): "is this still how you do it, or is it being phased out?" A majority can be a deprecated habit.
-3. **Word meanings** where the plan uses a word two ways or two words seem to share a job (Removed vs Deleted, Started vs Created, Opened vs Viewed).
+3. **Word meanings** where the plan uses a word two ways or two words seem to share a job (Removed vs Deleted, Started vs Created, Opened vs Viewed). For each group of near-duplicate actions or objects, show the words with their counts and ask which one new events use.
 4. **Breaks.** Old mistake, or a second pattern that is fine?
 5. **Shared events.** Name the events several features already send and ask: "When a new feature has a moment like this, should it send this same event with a new value (so one report covers all features), or get its own event?"
 6. **Downstream**, when there is any: which conversions matter most; whether new data reaches platforms by default or only when asked (give today's count); what must never reach each destination; whether a new moment the business pays for or optimizes on gets its own conversion.
@@ -128,12 +130,13 @@ Levels: Must, Prefer, Either, and "from the plan, not asked" (clear majorities n
 - Events: <casing>, <word order>, <tense>. Example: `<example>`.
 - Properties: <casing>. Values: <casing>. Example: `<example>`.
 - <prefix rule>.
+- Name parts: <the parts in order, for example object then action>, <N of M> events match. The action part takes only the words in Our action words. Objects: <the object words in use, or where the list lives>.
 
 ## Our action words
 | Word | Means here | Example |
 |---|---|---|
 <one row per word in use>
-Old words not to use for new events: <deprecated words and what replaces them>.
+Old words not to use for new events: <deprecated words, and near-duplicates the team settled, each with the word that replaces it>.
 
 ## Our shapes
 - Item lifecycle: <pattern, with example events>. Updates say what changed with <pattern>.
@@ -203,5 +206,7 @@ Names and descriptions are read by analysts and marketers, so use the product's 
 If the user has a feature to design now, follow the skill you just wrote. With the Avo MCP connected, the **data-designer** skill covers branch writes; the team skill's conventions win over its defaults.
 
 ## Pairing with Avo
+
+When the plan lives in Avo, or the team is setting Avo up, end the patterns report with the naming convention to enter in Avo's event naming audit rule, including the advanced naming convention: the casing, the parts of an event name in order, the allowed words for the action part (and for the object part when the team keeps a fixed list), and how many events match it today, with the ones that don't. The team enters it in Avo; this skill does not change audit rules.
 
 The team skill keeps new designs in the team's patterns, but it cannot stop a wrong event from shipping or a property from reaching the wrong destination. Teams that want that can pair it with Avo: the plan as the source of truth, branches and reviews for changes, generated tracking code, PII flags and allow lists per destination, and real-time validation and alerts when what is sent drifts from the plan.
