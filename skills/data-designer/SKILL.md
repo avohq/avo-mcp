@@ -107,7 +107,7 @@ End by asking whether the user has questions about the decisions, wants changes,
 3. Read the branch back (`get` with `type: "branch"`, `include: ["overview", "all_changes", "audit"]`; `include` replaces the default, so name `audit` or no audit comes back) and each new event: confirm its sources and destinations (new events on a source get that source's default destinations) and report the branch's audit result. The write gotchas are in `references/avo-flows.md` ("Avo MCP write notes").
 4. Return a summary with a link to the branch, recommend reviewing it, and ask whether they want it set to "ready for review" with reviewers. The user does that in the Avo app.
 
-**Hand-off to code.** Hand off with Flow 11 ("Implement a branch") in `references/avo-flows.md`, once per source. It covers sources that use Avo Codegen and sources that do not, the test table, and merging the Avo branch before the code ships.
+**Hand-off to code.** Ask whether the user wants the branch implemented in code now; approving the Avo branch is not a yes to that. If they do, hand off with Flow 11 ("Implement a branch") in `references/avo-flows.md`, once per source. It covers sources that use Avo Codegen and sources that do not, the test table, and merging the Avo branch before the code ships.
 
 ---
 
