@@ -80,7 +80,7 @@ Show the user a short patterns report: each rule with its count (full or sampled
 
 ### Interview the team
 
-Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 15 questions (the four in item 8 always count), each answerable in a word or a line, then wait for the answers. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
+Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 15 questions (the three always-asked ones in item 8 count), each answerable in a word or a line, then wait for the answers. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
 
 1. **Strictness, one rule per question, close calls first.** "Always (Must), usually (Prefer), or either is fine (Either)?" Include the exceptions in the question so the answer covers them.
 2. **Old habits.** For each strong majority that might be on its way out (a verb or shape the newest events no longer use): "is this still how you do it, or is it being phased out?" A majority can be a deprecated habit.
@@ -151,6 +151,7 @@ Old words not to use for new events: <deprecated words and what replaces them>.
 - Shared properties, bundles, system properties: <list>. Variants: <when and how named>.
 - Before/after and origin vs location: <pattern>. Our words: <plan word> for <product word>.
 - Every new item needs: <category, PII declaration, owner, ...>.
+- Audit rules that are on, where the tool has them (in Avo: PII declaration, property types with no `any`, unique names, no conflicting properties on an event, the gateway rules), each with its severity: <rule: Warning or Enforce, and what a new item must have to pass it>. Leave this line out when the plan's tool has no such rules.
 
 ## Downstream
 <Leave out if the team has no downstream setup; check 7 then asks.>
