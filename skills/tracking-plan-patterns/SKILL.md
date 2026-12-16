@@ -151,7 +151,7 @@ Old words not to use for new events: <deprecated words and what replaces them>.
 - Shared properties, bundles, system properties: <list>. Variants: <when and how named>.
 - Before/after and origin vs location: <pattern>. Our words: <plan word> for <product word>.
 - Every new item needs: <category, PII declaration, owner, ...>.
-- Audit rules that are on, where the tool has them (in Avo: PII declaration, property types with no `any`, unique names, no conflicting properties on an event, the gateway rules), each with its severity: <rule: Warning or Enforce, and what a new item must have to pass it>. Leave this line out when the plan's tool has no such rules.
+- Audit rules that are on, where the tool has them (in Avo: PII declaration, property types that are never `any` or empty, unique names, no conflicting properties on an event, the gateway rules), each with its severity: <rule: Warning or Enforce, and what a new item must have to pass it>. Leave this line out when the plan's tool has no such rules.
 
 ## Downstream
 <Leave out if the team has no downstream setup; check 7 then asks.>
