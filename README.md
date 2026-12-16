@@ -110,6 +110,22 @@ All writes happen on a branch, never on `main`; the MCP never merges — merging
 
 The tool definitions the server sends on connect are kept short so that every MCP client sees every tool. The fields each item type accepts are fetched on demand: call `describe_tool()` for an overview of every tool and `describe_tool(tool:"save_items", type:"<type>", op:"<op>")` for the fields of an item type before writing it. Each `save_items` item has the shape `{op, type, id?, name?, tempId?, fields?}` with snake_case item types (`event_variant`, `property_bundle`, `group_type`, …); the camelCase spellings still work but are deprecated.
 
+## Learn more
+
+Docs:
+
+- [Avo MCP overview](https://www.avo.app/docs/reference/avo-mcp/overview) and the [Avo MCP tools reference](https://www.avo.app/docs/reference/avo-mcp/tools)
+- [Adopting Avo with AI agents](https://www.avo.app/docs/adopting-avo-with-ai-agents)
+- [Governing AI-generated analytics with your tracking plan](https://www.avo.app/docs/adopting-avo-with-ai-agents/governing-ai-generated-analytics)
+- [Naming conventions](https://www.avo.app/docs/data-design/best-practices/naming-conventions) and the [tracking plan audit rules](https://www.avo.app/docs/audit/rules) that enforce them
+
+Blog posts:
+
+- [Your AI doesn't remember your tracking plan. The Avo MCP does.](https://www.avo.app/blog/your-ai-doesnt-remember-your-tracking-plan-the-avo-mcp-does)
+- [Stop your AI coding agents from breaking analytics tracking](https://www.avo.app/blog/stop-ai-breaking-analytics)
+- [Govern your data. Your agents depend on it.](https://www.avo.app/blog/govern-your-data-your-agents-depend-on-it)
+- [Introducing Guardrails: Codify standards for data design](https://www.avo.app/blog/guardrails-codify-standards-for-data-design)
+
 ## Source
 
 This repo is the source of truth for these skills. Avo's internal tooling syncs them from here (there's no build step to run in this repo). For the canonical, always-current Avo MCP tool list, see the [Avo MCP tools reference](https://www.avo.app/docs/reference/avo-mcp/tools).
