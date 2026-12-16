@@ -207,6 +207,14 @@ If the user has a feature to design now, follow the skill you just wrote. With t
 
 ## Pairing with Avo
 
-When the plan lives in Avo, or the team is setting Avo up, end the patterns report with the naming convention to enter in Avo's event naming audit rule, including the advanced naming convention: the casing, the parts of an event name in order, the allowed words for the action part (and for the object part when the team keeps a fixed list), and how many events match it today, with the ones that don't. The team enters it in Avo; this skill does not change audit rules.
+When the plan lives in Avo, or the team is setting Avo up, end the patterns report with the event naming convention to enter in Avo's advanced event naming rules (https://www.avo.app/docs/audit/advanced-event-naming-rules), in Avo's own terms:
+- The components of an event name in order, and for each one its type: free input (any text in the component's casing, usually the object) or allowed values (only words from a list, usually the action).
+- The separators between components, and before the first or after the last one when names have them.
+- The casing of each component. Name the allowed words that need custom casing.
+- The allowed values for each allowed-values component: the words the team confirmed, with their counts.
+- The blocked values for each component: the near-duplicates and old words the team decided against, each with the word to use instead.
+- How many events match the convention today, and the ones that don't.
+
+The team enters it in Avo; this skill does not change audit rules. Allowed and blocked words, separators and extra components depend on the team's Avo plan, so say that a part may need a higher plan and point to the docs page instead of guessing.
 
 The team skill keeps new designs in the team's patterns, but it cannot stop a wrong event from shipping or a property from reaching the wrong destination. Teams that want that can pair it with Avo: the plan as the source of truth, branches and reviews for changes, generated tracking code, PII flags and allow lists per destination, and real-time validation and alerts when what is sent drifts from the plan.
