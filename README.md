@@ -2,9 +2,31 @@
 
 mcp-name: io.github.avohq/avo
 
-The **Avo MCP server** (`https://mcp.avo.app/mcp`) lets Claude, Codex, Cursor, Gemini, and other MCP clients read and edit your [Avo](https://www.avo.app) tracking plan. This repo also ships [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) and a Claude Code plugin that guide effective use of the server.
+This repository is the home of the **Avo MCP** and the [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) that make it better to work with.
 
-Each skill is a self-contained directory with a `SKILL.md` (instructions + metadata) and bundled resources. Claude loads them automatically when relevant to guide effective use of the Avo MCP server's tools (`describe_tool`, `search`, `get`, `save_items`, `workflow`, and the branch tools).
+- The **Avo MCP server** (`https://mcp.avo.app/mcp`) lets Claude, Codex, Cursor, Gemini, and other MCP clients read and edit your [Avo](https://www.avo.app) tracking plan.
+- The **skills** teach your agent how to design tracking well: how to read a tracking plan, follow the patterns it already has, and ask the right questions before adding anything.
+
+## What you can do here
+
+| You want to | Start with | Needs Avo |
+|---|---|---|
+| Connect your agent to your Avo tracking plan | [Installing the Avo MCP server](#installing-the-avo-mcp-server) | Yes |
+| Get the server and all the skills in one step | [Use as a Claude Code plugin](#use-as-a-claude-code-plugin) | Yes |
+| Find the conventions your tracking plan already follows and turn them into a data design skill for your team | [`tracking-plan-patterns`](#tracking-plan-patterns-learn-your-plans-patterns-and-get-a-design-skill-of-your-own) | No |
+| Explore your plan and design tracking for a new feature | [`data-designer`](#data-designer--work-with-an-existing-avo-tracking-plan) | Yes |
+| Start a tracking plan from scratch | [`data-designer-new-plan`](#data-designer-new-plan--bootstrap-a-brand-new-avo-tracking-plan) | Yes |
+| Use the skills on their own | [Install skills only (no plugin)](#install-skills-only-no-plugin) | No |
+
+## With Avo, and without
+
+You can use the skills without Avo. `tracking-plan-patterns` reads a tracking plan in whatever format it lives in: a spreadsheet, a Confluence or Notion page, Amplitude, Mixpanel, Segment Protocols, or the track calls in your code. The data design skill it writes for your team works in that same format.
+
+Some parts of the skills are specific to Avo. `data-designer` and `data-designer-new-plan` read and write your plan through the Avo MCP, and all three skills use Avo's branches, naming rules and validation when they are there.
+
+The skills work best together with Avo. A skill guides the design. Avo governs the plan after that: it enforces your naming rules, reviews every change on a branch, and validates the data your product sends against the plan.
+
+Each skill is a self-contained directory with a `SKILL.md` (instructions and metadata) and bundled resources. Your agent loads a skill when a request calls for it.
 
 ## Installing the Avo MCP server
 
