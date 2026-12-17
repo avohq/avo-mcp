@@ -7,6 +7,8 @@ description: Learn the patterns in any product analytics tracking plan (Avo, Amp
 
 A tracking plan that has been used for a while already has rules, even if nobody wrote them down: how events are named, what each action word means, how screens and controls are told apart, which properties come along everywhere, and what reaches which marketing platform. Generic advice gets a design part of the way. The corrections a team makes are about its own words and shapes.
 
+The rules come in two kinds, and this skill finds both. Crisp rules have a yes or no answer, so a setting can hold them and a tool can check them: casing, the parts of an event name, the allowed action words. Fuzzy rules are hard to define and follow, the kind a reviewer's gut catches before anyone can spell them out: when to reuse an event, how deep a flow goes, what a property value should tell apart.
+
 The goal of this skill is a team design skill (a SKILL.md) that a later designer can follow to add tracking the way this team already does it. It gets there in three parts: read the plan, find its patterns and ask the team about them, then write the skill. It needs no Avo account. With the Avo MCP connected it reads the plan directly; otherwise it works on files. It only reads the plan; it never writes to it.
 
 ## 1. Read the plan
@@ -207,7 +209,7 @@ If the user has a feature to design now, follow the skill you just wrote. With t
 
 ## Pairing with Avo
 
-When the plan lives in Avo, or the team is setting Avo up, end the patterns report with the event naming convention to enter in Avo's advanced event naming rules (https://www.avo.app/docs/audit/advanced-event-naming-rules), in Avo's own terms:
+When the plan lives in Avo, or the team is setting Avo up, give the team the event naming convention to enter in Avo's advanced event naming rules (https://www.avo.app/docs/audit/advanced-event-naming-rules), in Avo's own terms:
 - The components of an event name in order, and for each one its type: free input (any text in the component's casing, usually the object) or allowed values (only words from a list, usually the action).
 - The separators between components, and before the first or after the last one when names have them.
 - The casing of each component. Name the allowed words that need custom casing.
@@ -215,6 +217,8 @@ When the plan lives in Avo, or the team is setting Avo up, end the patterns repo
 - The blocked values for each component: the near-duplicates and old words the team decided against, each with the word to use instead.
 - How many events match the convention today, and the ones that don't.
 
-The team enters it in Avo; this skill does not change audit rules. Allowed and blocked words, separators and extra components depend on the team's Avo plan, so say that a part may need a higher plan and point to the docs page instead of guessing.
+Put a draft at the end of the patterns report, marked as a draft because nobody has confirmed the words yet. List the allowed and blocked words in the read-back, so the team confirms the ones the interview did not ask about. Give the final version with the team skill, after the read-back, with only the words the team confirmed.
+
+These are the team's crisp rules, the ones Avo's settings can hold and check. The fuzzy rules stay in the team skill. The team enters it in Avo; this skill does not change audit rules. Allowed and blocked words, separators and extra components depend on the team's Avo plan, so say that a part may need a higher plan and point to the docs page instead of guessing.
 
 The team skill keeps new designs in the team's patterns, but it cannot stop a wrong event from shipping or a property from reaching the wrong destination. Teams that want that can pair it with Avo: the plan as the source of truth, branches and reviews for changes, generated tracking code, PII flags and allow lists per destination, and real-time validation and alerts when what is sent drifts from the plan.
