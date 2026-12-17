@@ -84,7 +84,7 @@ Show the user a short patterns report: each rule with its count (full or sampled
 
 ### Interview the team
 
-Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 15 questions (the three always-asked ones in item 8 count), each answerable in a word or a line, then wait for the answers. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
+Counts show what the plan does, not how strict the team wants to be or which habits it has dropped. Ask someone who owns the plan, in one message, at most 15 questions (the three always-asked ones in item 8 count), each answerable in a word or a line, then wait for the answers. Groups of the same kind (near-duplicate words, breaks of one rule) may share one question, as a list with a line per group. When the questions still do not fit, ask the ones that touch the most events, and write the rest in the team skill as open questions with their counts, never as confirmed. Write the questions for someone who has not read your report: say what the rule is, give the count, and name the events that do it differently.
 
 1. **Strictness, one rule per question, close calls first.** "Always (Must), usually (Prefer), or either is fine (Either)?" Include the exceptions in the question so the answer covers them.
 2. **Old habits.** For each strong majority that might be on its way out (a verb or shape the newest events no longer use): "is this still how you do it, or is it being phased out?" A majority can be a deprecated habit.
@@ -132,7 +132,7 @@ Levels: Must, Prefer, Either, and "from the plan, not asked" (clear majorities n
 - Events: <casing>, <word order>, <tense>. Example: `<example>`.
 - Properties: <casing>. Values: <casing>. Example: `<example>`.
 - <prefix rule>.
-- Name parts: <the parts in order, for example object then action>, <N of M> events match. The action part takes only the words in Our action words. Objects: <the object words in use, or where the list lives>.
+- Name parts: <the parts in order, for example object then action>, <N of M> events match. The action part takes only the words in Our action words; a new word joins that list only through check 2, and the proposal names it as new so the team can add it to the list. Objects: <the object words in use, or where the list lives>.
 
 ## Our action words
 | Word | Means here | Example |
