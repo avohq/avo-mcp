@@ -60,7 +60,7 @@ Hold the active `workspaceId` in conversation state for the rest of the session.
 A customer will rarely hand you a clean brief. Expect "create events for onboarding" or "add tracking for checkout" — and convert it, on your own initiative, into the full workflow below *before* you propose or create a single item. A short prompt is not permission to skip any of this.
 
 1. **Bootstrap** the workspace (Flow 1).
-2. **Read the rules** — `get { type: "workspace_config" }` — and state the casing, structure, and tense (and word choice, e.g. past tense, "clicked" vs "pressed") you will follow. The same call shows the plan size: if it lists more than a handful of events, the workspace is not new, so switch to the data-designer skill. Fall back to Avo's default only if none are configured, and say so.
+2. **Read the rules** — `get { type: "workspace_config" }` — and state the casing, structure, and tense (and word choice, e.g. past tense, "clicked" vs "pressed") you will follow. The same call shows the plan size: if it lists more than a handful of events, the workspace is not new, so switch to the data-designer skill. Without it, ask whether the team already tracks anything, and where. Fall back to Avo's default only if none are configured, and say so.
 3. **Recon with both lenses** — a semantic `search` (by meaning) **and** a structural filter `search` (by `categories` / `sources` / `properties`) — for items that already exist, and reuse them. The two lenses catch different things; running only one misses reusable items.
 4. **Anchor a purpose** — if the prompt names no goal, ask (or state the assumption for) which metric or funnel the events serve. Design to the question the data must answer, not to the feature.
 5. **Deliver** events (each in a category) **plus at least one metric you propose** (e.g. a conversion or drop-off funnel metric), tied to that purpose, in the workspace convention.
@@ -91,7 +91,7 @@ Steps:
    - "Which one or two user funnels matter most right now (signup, checkout, onboarding, etc.)?"
    
    Wait for the user's answers before proposing structure. If answers are vague, push back: good tracking design starts from the question the data needs to answer.
-4. Read the workspace's tracking plan audit rules (`get` with `type: "workspace_config"`: event naming, property naming, casing, and validation rules), so the convention you propose already fits them. Then propose a naming convention. Default to Avo's recommendation unless the rules, an existing convention or the analytics destination say otherwise (the destinations are listed in `workspace_config`; a Google Analytics 4 or Firebase destination needs snake_case names of at most 40 characters):
+4. Read the workspace's tracking plan audit rules (`get` with `type: "workspace_config"`: event naming, property naming, casing, and validation rules), so the convention you propose already fits them. Then propose a naming convention. Default to Avo's recommendation unless the rules, an existing convention or the analytics destination say otherwise (the destinations are listed in `workspace_config`, or ask which analytics tools the team uses; a Google Analytics 4 or Firebase destination needs snake_case names of at most 40 characters):
    - Structure: object-action (e.g. `Signup Completed`)
    - Casing: Title Case
    - Tense: past tense
