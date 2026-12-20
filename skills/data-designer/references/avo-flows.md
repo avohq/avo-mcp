@@ -247,6 +247,6 @@ Prefer `include: ["implementation_guide"]` over `include: ["code_snippets"]` for
 
 Default branch for `get` is `main`. When inspecting items on a non-main branch, pass the branch explicitly.
 
-When the user (or a flow) needs the workspace's **audit rules** (naming convention, casing, validation rules) — for example before proposing new events or properties in Flow 6 or Flow 7 — use `get` with `type: "workspace_config"`. This is the canonical way to retrieve them; there is no separate audit-rules tool.
+When the user (or a flow) needs the workspace's **audit rules** (naming convention, casing, validation rules) or its sources, destinations and plan size — for example before proposing new events or properties in Flow 6 or Flow 7 — use `get` with `type: "workspace_config"`. This is the canonical way to retrieve them; there is no separate audit-rules tool.
 
 ---
