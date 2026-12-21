@@ -91,7 +91,7 @@ Steps:
    - "Which one or two user funnels matter most right now (signup, checkout, onboarding, etc.)?"
    
    Wait for the user's answers before proposing structure. If answers are vague, push back: good tracking design starts from the question the data needs to answer.
-4. Read the workspace's tracking plan audit rules (`get` with `type: "workspace_config"`: event naming, property naming, casing, and validation rules), so the convention you propose already fits them. Then propose a naming convention. Default to Avo's recommendation unless the rules, an existing convention or the analytics destination say otherwise (the destinations are listed in `workspace_config`, or ask which analytics tools the team uses; a Google Analytics 4 or Firebase destination needs snake_case names of at most 40 characters):
+4. Read the workspace's tracking plan audit rules (`get` with `type: "workspace_config"`: event naming, property naming, casing, and validation rules), so the convention you propose already fits them. Then propose a naming convention. Default to Avo's recommendation unless the rules, an existing convention or the analytics destination say otherwise (the destinations and gateways are listed in `workspace_config`, or ask which analytics tools the team uses; a Google Analytics 4 or Firebase destination needs snake_case names of at most 40 characters, unless a gateway restyles names for it):
    - Structure: object-action (e.g. `Signup Completed`)
    - Casing: Title Case
    - Tense: past tense
