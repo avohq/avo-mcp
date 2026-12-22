@@ -110,7 +110,7 @@ Steps:
    - **User properties** describing state that persists across events (e.g. `Email`, `Subscription Status`).
    - **System properties** sent with all events (e.g. `Platform`, `App Version`).
    
-   Give every property a real type, never `any` and never empty. When the PII declaration rule is on, give each one a PII state as well; when it is off, name the properties that look like personal data (see "The audit rules" in the cheatsheet below for both).
+   Give every property a real type, never `any` and never empty. When the PII declaration rule is on and `workspace_config` lists PII types, give each one a PII state as well; when it is off or no PII types are listed, set none and name the properties that look like personal data (see "The audit rules" in the cheatsheet below for both).
 9. Run the last pass, one new event at a time (the same steps as the data-designer skill's last pass):
    1. **Nearest event.** Name the closest event already in the plan or, in an empty plan, in the seed taxonomy, and use its verb, shape and property pattern, or give the reason in one line.
    2. **Word check.** If the description says what one of the chosen action words means, the name uses that word. A button label is not a reason for a new verb.
